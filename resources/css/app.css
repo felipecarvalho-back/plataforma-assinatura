@@ -5,4 +5,21 @@
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-bg: #09090b;
+    --color-brand-surface: #111116;
+    --color-brand-border: #27272a;
+    --color-brand-accent: #6366f1;
+    --color-brand-glow: #8b5cf6;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+    }
+
+    body {
+        background-color: var(--color-brand-bg);
+        color: #f4f4f5;
+        font-family: var(--font-sans);
+    }
 }
