@@ -1,78 +1,68 @@
-<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+<div class="mx-auto flex max-w-7xl flex-col gap-14 px-4 py-12 sm:px-6 lg:px-8">
     {{-- Header & Subscription Banner --}}
-    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Área do Aluno</p>
-            <h1 class="mt-1 text-3xl font-bold text-white">Olá, {{ $user->name }}</h1>
-            <p class="mt-1 text-sm text-zinc-400">Acompanhe seu ritmo de estudos e acesse suas formações.</p>
+    <div class="flex flex-col gap-8 border-b border-ink pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div class="flex flex-col gap-2">
+            <p class="eyebrow">Área do Aluno</p>
+            <h1 class="page-title sm:text-5xl">Olá, {{ $user->name }}</h1>
+            <p class="max-w-xl text-muted">Acompanhe seu ritmo de estudos e acesse suas formações.</p>
         </div>
 
         @if ($activeSubscription)
-            <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 flex items-center justify-between gap-6">
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Assinatura {{ $activeSubscription->status->label() }}</p>
-                    <p class="text-sm font-bold text-white">{{ $activeSubscription->plan?->name }}</p>
-                    <p class="text-xs text-emerald-200/80">Acesso válido até {{ $activeSubscription->ends_at->format('d/m/Y') }}</p>
+            <div class="card flex items-center justify-between gap-6 px-5 py-4">
+                <div class="flex flex-col gap-0.5">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-forest">Assinatura {{ $activeSubscription->status->label() }}</p>
+                    <p class="font-serif text-lg font-semibold">{{ $activeSubscription->plan?->name }}</p>
+                    <p class="text-xs text-muted">Acesso válido até {{ $activeSubscription->ends_at->format('d/m/Y') }}</p>
                 </div>
-                <a href="{{ route('student.subscription') }}"
-                   class="rounded-xl border border-emerald-500/40 px-3.5 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 transition">
-                    Gerenciar
-                </a>
+                <a href="{{ route('student.subscription') }}" class="btn-outline btn-sm shrink-0">Gerenciar</a>
             </div>
         @else
-            <div class="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-5 py-4 flex items-center justify-between gap-6">
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Plano gratuito</p>
-                    <p class="text-sm font-bold text-white">Você ainda não tem uma assinatura ativa</p>
-                    <p class="text-xs text-amber-200/80">Desbloqueie todos os módulos e aulas agora mesmo.</p>
+            <div class="card flex items-center justify-between gap-6 px-5 py-4">
+                <div class="flex flex-col gap-0.5">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-coral">Plano gratuito</p>
+                    <p class="font-serif text-lg font-semibold">Você ainda não tem uma assinatura ativa</p>
+                    <p class="text-xs text-muted">Desbloqueie todos os módulos e aulas agora mesmo.</p>
                 </div>
-                <a href="{{ route('plans.index') }}"
-                   class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 transition shrink-0">
-                    Ver planos
-                </a>
+                <a href="{{ route('plans.index') }}" class="btn-primary btn-sm shrink-0">Ver planos</a>
             </div>
         @endif
     </div>
 
     {{-- Stats --}}
-    <div class="grid gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-            <p class="text-xs text-zinc-400">Aulas concluídas</p>
-            <p class="mt-2 text-3xl font-bold text-white">{{ $completedLessonsCount }}</p>
+    <dl class="grid divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div class="flex flex-col gap-2 py-6 sm:pr-6">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Aulas concluídas</dt>
+            <dd class="font-serif text-5xl font-semibold">{{ $completedLessonsCount }}</dd>
         </div>
-        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-            <p class="text-xs text-zinc-400">Cursos disponíveis</p>
-            <p class="mt-2 text-3xl font-bold text-white">{{ $courses->count() }}</p>
+        <div class="flex flex-col gap-2 py-6 sm:px-6">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Cursos disponíveis</dt>
+            <dd class="font-serif text-5xl font-semibold">{{ $courses->count() }}</dd>
         </div>
-        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-            <p class="text-xs text-zinc-400">Status da assinatura</p>
-            <p class="mt-2 text-xl font-bold {{ $activeSubscription ? 'text-emerald-400' : 'text-amber-300' }}">
+        <div class="flex flex-col gap-2 py-6 sm:pl-6">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Status da assinatura</dt>
+            <dd class="font-serif text-3xl font-semibold {{ $activeSubscription ? 'text-forest' : 'text-coral-dark' }}">
                 {{ $activeSubscription ? $activeSubscription->status->label() : 'Sem plano ativo' }}
-            </p>
+            </dd>
         </div>
-    </div>
+    </dl>
 
     {{-- Recent Activity --}}
     @if ($recentProgress->isNotEmpty())
-        <section class="space-y-4">
-            <h2 class="text-lg font-bold text-white">Continuar de onde você parou</h2>
+        <section class="flex flex-col gap-5">
+            <h2 class="font-serif text-2xl font-semibold">Continuar de onde você parou</h2>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($recentProgress as $progress)
                     @if ($progress->lesson?->module?->course)
                         <a wire:key="recent-progress-{{ $progress->id }}"
                            href="{{ route('lessons.show', [$progress->lesson->module->course, $progress->lesson]) }}"
-                           class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 hover:border-indigo-500/50 transition flex flex-col justify-between gap-3">
-                            <div>
-                                <span class="text-[11px] font-medium text-indigo-400">
-                                    {{ $progress->lesson->module->course->title }}
-                                </span>
-                                <h3 class="mt-1 text-sm font-semibold text-white line-clamp-2">
-                                    {{ $progress->lesson->title }}
-                                </h3>
+                           class="card-link flex flex-col justify-between gap-4 p-4">
+                            <div class="flex flex-col gap-1">
+                                <span class="eyebrow">{{ $progress->lesson->module->course->title }}</span>
+                                <h3 class="line-clamp-2 font-serif text-lg font-semibold leading-snug">{{ $progress->lesson->title }}</h3>
                             </div>
-                            <div class="flex items-center justify-between text-xs text-zinc-400">
+                            <div class="flex items-center justify-between text-xs text-muted">
                                 <span>{{ $progress->completed_at ? 'Concluída' : 'Em andamento' }}</span>
-                                <span class="text-indigo-400 font-medium">Retomar &rarr;</span>
+                                <span class="font-semibold text-coral-dark">Retomar &rarr;</span>
                             </div>
                         </a>
                     @endif
@@ -82,50 +72,49 @@
     @endif
 
     {{-- Courses with Progress --}}
-    <section class="space-y-4">
-        <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold text-white">Cursos para sua evolução</h2>
-            <a href="{{ route('courses.index') }}" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition">
+    <section class="flex flex-col gap-5">
+        <div class="flex items-end justify-between border-b border-line pb-3">
+            <h2 class="font-serif text-2xl font-semibold">Cursos para sua evolução</h2>
+            <a href="{{ route('courses.index') }}" class="text-sm font-semibold text-coral-dark hover:text-ink">
                 Catálogo completo &rarr;
             </a>
         </div>
 
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="divide-y divide-line">
             @foreach ($courses as $course)
                 @php
                     $percent = $courseProgress[$course->id] ?? 0;
                 @endphp
                 <div wire:key="dash-course-{{ $course->id }}"
-                     class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6">
-                    <div class="flex items-center justify-between text-xs mb-3">
-                        <span class="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-indigo-300">
-                            {{ $course->category?->name }}
-                        </span>
-                        <span class="text-zinc-400">{{ $course->lessons_count }} aulas</span>
+                     class="grid items-center gap-4 py-6 md:grid-cols-12 md:gap-8">
+                    <div class="flex flex-col gap-2 md:col-span-6">
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="badge">{{ $course->category?->name }}</span>
+                            <span class="text-muted">{{ $course->lessons_count }} aulas</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold leading-snug">
+                            <a href="{{ route('courses.show', $course) }}" class="hover:text-coral-dark">
+                                {{ $course->title }}
+                            </a>
+                        </h3>
+                        <p class="line-clamp-2 text-sm text-muted">{{ $course->summary }}</p>
                     </div>
 
-                    <h3 class="text-base font-semibold text-white">
-                        <a href="{{ route('courses.show', $course) }}" class="hover:text-indigo-300 transition">
-                            {{ $course->title }}
-                        </a>
-                    </h3>
-
-                    <p class="mt-2 text-xs text-zinc-400 line-clamp-2 grow">{{ $course->summary }}</p>
-
-                    <div class="mt-5">
-                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-1.5">
+                    <div class="flex flex-col gap-2 md:col-span-4">
+                        <div class="flex items-center justify-between text-xs text-muted">
                             <span>Progresso</span>
-                            <span class="font-semibold text-white">{{ $percent }}%</span>
+                            <span class="font-semibold text-ink">{{ $percent }}%</span>
                         </div>
-                        <div class="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
-                            <div class="h-full rounded-full bg-indigo-500 transition-all" style="width: {{ $percent }}%"></div>
+                        <div class="progress">
+                            <div style="width: {{ $percent }}%"></div>
                         </div>
                     </div>
 
-                    <a href="{{ route('courses.show', $course) }}"
-                       class="mt-5 inline-flex items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 transition">
-                        {{ $percent > 0 ? 'Continuar curso' : 'Abrir curso' }}
-                    </a>
+                    <div class="md:col-span-2 md:text-right">
+                        <a href="{{ route('courses.show', $course) }}" class="btn-outline btn-sm">
+                            {{ $percent > 0 ? 'Continuar curso' : 'Abrir curso' }}
+                        </a>
+                    </div>
                 </div>
             @endforeach
         </div>

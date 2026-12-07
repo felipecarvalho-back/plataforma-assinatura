@@ -1,155 +1,123 @@
 <div>
-    {{-- Hero Section --}}
-    <section class="relative overflow-hidden border-b border-zinc-800/80">
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(99,102,241,0.20),_transparent_50%),radial-gradient(ellipse_at_bottom_left,_rgba(16,185,129,0.10),_transparent_50%)]"></div>
+    {{-- Hero --}}
+    <section class="border-b border-line">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+            <div class="grid gap-16 lg:grid-cols-12">
+                <div class="flex flex-col gap-8 lg:col-span-8">
+                    <p class="eyebrow">Plataforma contínua de formação em TI</p>
 
-        <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div class="grid items-center gap-12 lg:grid-cols-12">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300">
-                        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Plataforma contínua de formação em TI
-                    </div>
-
-                    <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight">
-                        Evolua sua carreira em tecnologia com
-                        <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">
-                            trilhas práticas
-                        </span>
+                    <h1 class="font-serif text-5xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-8xl">
+                        Evolua sua carreira em tecnologia com <em class="font-normal text-coral">trilhas práticas</em>.
                     </h1>
 
-                    <p class="max-w-2xl text-base text-zinc-400 sm:text-lg leading-relaxed">
+                    <p class="max-w-2xl text-lg leading-relaxed text-muted">
                         Uma assinatura única para dominar Back-end, Front-end, DevOps, Cloud e Dados.
                         Estude no seu ritmo com aulas direto ao ponto, projetos reais e acompanhamento de progresso.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="{{ route('plans.index') }}"
-                           class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-500 transition">
-                            Assinar agora
-                        </a>
-                        <a href="{{ route('courses.index') }}"
-                           class="inline-flex items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/80 px-6 py-3 text-sm font-semibold text-zinc-200 hover:border-zinc-500 hover:bg-zinc-800 transition">
-                            Explorar catálogo
-                        </a>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="{{ route('plans.index') }}" class="btn-primary px-6 py-3">Assinar agora</a>
+                        <a href="{{ route('courses.index') }}" class="btn-outline px-6 py-3">Explorar catálogo</a>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-6 border-t border-zinc-800/80 pt-8 max-w-lg">
-                        <div>
-                            <p class="text-2xl font-bold text-white">{{ $stats['courses'] }}+</p>
-                            <p class="text-xs text-zinc-400">Cursos publicados</p>
+                    <dl class="grid max-w-xl grid-cols-3 gap-6 border-t border-ink pt-6">
+                        <div class="flex flex-col gap-1">
+                            <dt class="order-2 text-xs text-muted">Cursos publicados</dt>
+                            <dd class="font-serif text-4xl font-semibold text-ink">{{ $stats['courses'] }}+</dd>
                         </div>
-                        <div>
-                            <p class="text-2xl font-bold text-white">{{ $stats['lessons'] }}+</p>
-                            <p class="text-xs text-zinc-400">Aulas em vídeo e texto</p>
+                        <div class="flex flex-col gap-1">
+                            <dt class="order-2 text-xs text-muted">Aulas em vídeo e texto</dt>
+                            <dd class="font-serif text-4xl font-semibold text-ink">{{ $stats['lessons'] }}+</dd>
                         </div>
-                        <div>
-                            <p class="text-2xl font-bold text-white">{{ $stats['categories'] }}</p>
-                            <p class="text-xs text-zinc-400">Trilhas de carreira</p>
+                        <div class="flex flex-col gap-1">
+                            <dt class="order-2 text-xs text-muted">Trilhas de carreira</dt>
+                            <dd class="font-serif text-4xl font-semibold text-ink">{{ $stats['categories'] }}</dd>
                         </div>
-                    </div>
+                    </dl>
                 </div>
 
-                {{-- Terminal / Code visual --}}
-                <div class="lg:col-span-5">
-                    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 shadow-2xl shadow-indigo-950/40 overflow-hidden">
-                        <div class="flex items-center justify-between border-b border-zinc-800 bg-zinc-950/70 px-4 py-3">
-                            <div class="flex items-center gap-2">
-                                <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
-                                <span class="h-3 w-3 rounded-full bg-amber-500/80"></span>
-                                <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
-                            </div>
-                            <span class="text-xs font-mono text-zinc-500">stack-roadmap.ts</span>
-                        </div>
-                        <div class="p-5 font-mono text-xs sm:text-sm leading-relaxed space-y-2 text-zinc-300">
-                            <p><span class="text-violet-400">const</span> <span class="text-cyan-300">trilha</span> = {</p>
-                            <p class="pl-4"><span class="text-zinc-400">foco:</span> <span class="text-emerald-400">'Arquitetura &amp; Cloud'</span>,</p>
-                            <p class="pl-4"><span class="text-zinc-400">modulos:</span> [<span class="text-emerald-400">'APIs'</span>, <span class="text-emerald-400">'Docker'</span>, <span class="text-emerald-400">'Kubernetes'</span>],</p>
-                            <p class="pl-4"><span class="text-zinc-400">acesso:</span> <span class="text-indigo-400">'Ilimitado para assinantes'</span>,</p>
-                            <p class="pl-4"><span class="text-zinc-400">previewGratuito:</span> <span class="text-amber-300">true</span></p>
-                            <p>};</p>
-                            <p class="pt-3 text-zinc-500">// Aulas liberadas gratuitamente para você testar</p>
-                            <p class="text-emerald-400">&gt; devstream start --track=fullstack</p>
-                        </div>
-                    </div>
-                </div>
+                <aside class="lg:col-span-4 lg:border-l lg:border-line lg:pl-10">
+                    <p class="eyebrow">Nesta edição</p>
+                    <ol class="mt-4 divide-y divide-line border-y border-ink">
+                        @foreach ($categories as $category)
+                            <li wire:key="home-hero-cat-{{ $category->id }}">
+                                <a href="{{ route('courses.index', ['category' => $category->slug]) }}"
+                                   class="flex items-baseline gap-4 py-3 hover:text-coral">
+                                    <span class="font-serif text-sm text-muted">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="font-serif text-xl font-medium">{{ $category->name }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ol>
+                </aside>
             </div>
         </div>
     </section>
 
     {{-- Trilhas / Categorias --}}
-    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-10">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Trilhas de Especialização</p>
-                <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Escolha por onde acelerar</h2>
-            </div>
-            <a href="{{ route('courses.index') }}" class="text-sm font-medium text-indigo-400 hover:text-indigo-300 transition">
-                Ver todos os cursos &rarr;
-            </a>
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            @foreach ($categories as $category)
-                <a wire:key="home-cat-{{ $category->id }}"
-                   href="{{ route('courses.index', ['category' => $category->slug]) }}"
-                   class="group rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 hover:border-indigo-500/50 hover:bg-zinc-900 transition">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono text-sm font-bold">
-                            #{{ $loop->iteration }}
-                        </span>
-                        <span class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs text-zinc-300">
-                            {{ $category->courses_count }} {{ $category->courses_count === 1 ? 'curso' : 'cursos' }}
-                        </span>
-                    </div>
-                    <h3 class="font-semibold text-white group-hover:text-indigo-300 transition">{{ $category->name }}</h3>
-                    @if ($category->description)
-                        <p class="mt-1.5 text-xs text-zinc-400 line-clamp-2">{{ $category->description }}</p>
-                    @endif
+    <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12">
+            <div class="flex flex-col gap-4 lg:col-span-4">
+                <p class="eyebrow">Trilhas de Especialização</p>
+                <h2 class="font-serif text-4xl font-semibold leading-tight text-ink">Escolha por onde acelerar</h2>
+                <a href="{{ route('courses.index') }}" class="text-sm font-semibold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:text-coral">
+                    Ver todos os cursos &rarr;
                 </a>
-            @endforeach
+            </div>
+
+            <div class="lg:col-span-8">
+                <ol class="divide-y divide-line border-y border-ink">
+                    @foreach ($categories as $category)
+                        <li wire:key="home-cat-{{ $category->id }}">
+                            <a href="{{ route('courses.index', ['category' => $category->slug]) }}"
+                               class="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-4 py-5">
+                                <span class="font-serif text-2xl text-coral">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                <div class="flex flex-col gap-1">
+                                    <h3 class="font-serif text-2xl font-medium text-ink group-hover:text-coral">{{ $category->name }}</h3>
+                                    @if ($category->description)
+                                        <p class="line-clamp-2 text-sm text-muted">{{ $category->description }}</p>
+                                    @endif
+                                </div>
+                                <span class="text-xs text-muted">{{ $category->courses_count }} {{ $category->courses_count === 1 ? 'curso' : 'cursos' }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
         </div>
     </section>
 
     {{-- Cursos em Destaque --}}
-    <section class="border-y border-zinc-800/80 bg-zinc-900/25">
-        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-10">
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Catálogo em Destaque</p>
-                    <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Cursos práticos de ponta a ponta</h2>
+    <section class="border-y border-line bg-sand">
+        <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+            <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="flex flex-col gap-3">
+                    <p class="eyebrow">Catálogo em Destaque</p>
+                    <h2 class="max-w-xl font-serif text-4xl font-semibold leading-tight text-ink">Cursos práticos de ponta a ponta</h2>
                 </div>
-                <a href="{{ route('courses.index') }}" class="text-sm font-medium text-indigo-400 hover:text-indigo-300 transition">
+                <a href="{{ route('courses.index') }}" class="text-sm font-semibold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:text-coral">
                     Explorar catálogo completo &rarr;
                 </a>
             </div>
 
-            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-x-10 md:grid-cols-2">
                 @foreach ($featuredCourses as $course)
                     <article wire:key="home-course-{{ $course->id }}"
-                             class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 hover:border-zinc-700 transition">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
-                                {{ $course->category?->name }}
-                            </span>
-                            <span class="text-xs text-zinc-400">
-                                {{ $course->level->label() }}
-                            </span>
+                             class="flex flex-col gap-3 border-t border-ink py-6">
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <span class="font-semibold uppercase tracking-[0.14em] text-coral">{{ $course->category?->name }}</span>
+                            <span class="text-muted">{{ $course->level->label() }}</span>
                         </div>
 
-                        <h3 class="text-lg font-semibold text-white leading-snug">
-                            <a href="{{ route('courses.show', $course) }}" class="hover:text-indigo-300 transition">
-                                {{ $course->title }}
-                            </a>
+                        <h3 class="font-serif text-2xl font-semibold leading-snug text-ink">
+                            <a href="{{ route('courses.show', $course) }}" class="hover:text-coral">{{ $course->title }}</a>
                         </h3>
 
-                        <p class="mt-2 text-sm text-zinc-400 line-clamp-2 grow">
-                            {{ $course->summary }}
-                        </p>
+                        <p class="line-clamp-2 grow text-sm text-muted">{{ $course->summary }}</p>
 
-                        <div class="mt-6 flex items-center justify-between border-t border-zinc-800 pt-4 text-xs text-zinc-400">
+                        <div class="flex items-center justify-between text-xs text-muted">
                             <span>{{ $course->lessons_count }} aulas &middot; {{ $course->estimated_hours }}h</span>
-                            <a href="{{ route('courses.show', $course) }}" class="font-semibold text-indigo-400 hover:text-indigo-300 transition">
+                            <a href="{{ route('courses.show', $course) }}" class="font-semibold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:text-coral">
                                 Ver ementa &rarr;
                             </a>
                         </div>
@@ -160,54 +128,49 @@
     </section>
 
     {{-- Planos de Assinatura --}}
-    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Planos Transparentes</p>
-            <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">Invista na sua evolução técnica</h2>
-            <p class="mt-3 text-sm text-zinc-400 sm:text-base">
+    <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="mb-12 flex max-w-2xl flex-col gap-4">
+            <p class="eyebrow">Planos Transparentes</p>
+            <h2 class="font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">Invista na sua evolução técnica</h2>
+            <p class="text-base text-muted">
                 Cancele quando quiser. Acesso imediato a todas as formações, atualizações e trilhas de carreira.
             </p>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-3">
+        <div class="grid items-stretch gap-6 lg:grid-cols-3">
             @foreach ($plans as $plan)
                 <div wire:key="home-plan-{{ $plan->id }}"
-                     class="relative flex flex-col rounded-2xl border p-6 sm:p-8 {{ $plan->is_featured ? 'border-indigo-500 bg-gradient-to-b from-indigo-950/40 to-zinc-900 shadow-xl shadow-indigo-500/10' : 'border-zinc-800 bg-zinc-900/60' }}">
+                     class="flex flex-col rounded-md border p-6 sm:p-8 {{ $plan->is_featured ? 'border-ink bg-ink text-paper' : 'border-line bg-cream text-ink' }}">
                     @if ($plan->is_featured)
-                        <span class="absolute -top-3 right-6 rounded-full bg-indigo-600 px-3 py-0.5 text-xs font-semibold text-white">
-                            Mais popular
-                        </span>
+                        <span class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-coral">Mais popular</span>
                     @endif
 
-                    <div class="mb-5">
-                        <h3 class="text-xl font-bold text-white">{{ $plan->name }}</h3>
+                    <div class="mb-5 flex flex-col gap-2">
+                        <h3 class="font-serif text-2xl font-semibold">{{ $plan->name }}</h3>
                         @if ($plan->description)
-                            <p class="mt-1.5 text-sm text-zinc-400">{{ $plan->description }}</p>
+                            <p class="text-sm {{ $plan->is_featured ? 'text-paper/70' : 'text-muted' }}">{{ $plan->description }}</p>
                         @endif
                     </div>
 
-                    <div class="mb-6 flex items-baseline gap-1">
-                        <span class="text-3xl font-bold text-white">{{ $plan->formattedPrice() }}</span>
-                        <span class="text-sm text-zinc-400">{{ $plan->billing_cycle->shortSuffix() }}</span>
+                    <div class="mb-6 flex items-baseline gap-1 border-b pb-6 {{ $plan->is_featured ? 'border-paper/20' : 'border-line' }}">
+                        <span class="font-serif text-4xl font-semibold">{{ $plan->formattedPrice() }}</span>
+                        <span class="text-sm {{ $plan->is_featured ? 'text-paper/70' : 'text-muted' }}">{{ $plan->billing_cycle->shortSuffix() }}</span>
                     </div>
 
-                    <ul class="mb-8 space-y-3 text-sm text-zinc-300 grow">
+                    <ul class="mb-8 grow divide-y text-sm {{ $plan->is_featured ? 'divide-paper/15' : 'divide-line' }}">
                         @foreach ($plan->features ?? [] as $index => $feature)
-                            <li wire:key="home-plan-{{ $plan->id }}-feat-{{ $index }}" class="flex items-start gap-2.5">
-                                <span class="mt-0.5 text-emerald-400 font-bold">&#10003;</span>
-                                <span>{{ $feature }}</span>
-                            </li>
+                            <li wire:key="home-plan-{{ $plan->id }}-feat-{{ $index }}" class="py-2.5">{{ $feature }}</li>
                         @endforeach
                     </ul>
 
                     @auth
                         <a href="{{ route('subscriptions.checkout', $plan) }}"
-                           class="inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition {{ $plan->is_featured ? 'bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-500/25' : 'border border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700' }}">
+                           class="{{ $plan->is_featured ? 'btn-primary' : 'btn-outline' }} w-full py-3">
                             Assinar {{ $plan->name }}
                         </a>
                     @else
                         <a href="{{ route('register', ['plan' => $plan->slug]) }}"
-                           class="inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition {{ $plan->is_featured ? 'bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-500/25' : 'border border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700' }}">
+                           class="{{ $plan->is_featured ? 'btn-primary' : 'btn-outline' }} w-full py-3">
                             Começar com {{ $plan->name }}
                         </a>
                     @endauth

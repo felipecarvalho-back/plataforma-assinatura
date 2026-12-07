@@ -1,25 +1,135 @@
-@import 'tailwindcss';
+﻿@import 'tailwindcss';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-brand-bg: #09090b;
-    --color-brand-surface: #111116;
-    --color-brand-border: #27272a;
-    --color-brand-accent: #6366f1;
-    --color-brand-glow: #8b5cf6;
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+
+    --color-paper: #f7f3ec;
+    --color-cream: #fffdf8;
+    --color-ink: #1c1b18;
+    --color-muted: #6f6a60;
+    --color-line: #e2dbcd;
+    --color-sand: #efe8da;
+    --color-coral: #e4572e;
+    --color-coral-dark: #c4421d;
+    --color-coral-soft: #fbe6dd;
+    --color-forest: #2f6b4a;
+    --color-forest-soft: #e1eee6;
+    --color-danger: #b3321f;
+    --color-danger-soft: #f8e1dc;
 }
 
 @layer base {
     html {
-        color-scheme: dark;
+        color-scheme: light;
     }
 
     body {
-        background-color: var(--color-brand-bg);
-        color: #f4f4f5;
+        background-color: var(--color-paper);
+        color: var(--color-ink);
         font-family: var(--font-sans);
     }
+
+    h1, h2, h3 {
+        font-family: var(--font-serif);
+        letter-spacing: -0.01em;
+    }
 }
+
+@utility card {
+    @apply rounded-md border border-line bg-cream;
+}
+
+@utility btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition;
+}
+
+@utility badge {
+    @apply inline-flex items-center rounded-sm border border-line bg-sand px-2 py-0.5 text-[11px] font-semibold text-muted;
+}
+
+@layer components {
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.14em] text-coral;
+    }
+
+    .card-link {
+        @apply card transition hover:border-ink;
+    }
+
+    .btn-primary {
+        @apply btn bg-coral text-white hover:bg-coral-dark;
+    }
+
+    .btn-dark {
+        @apply btn bg-ink text-paper hover:bg-black;
+    }
+
+    .btn-outline {
+        @apply btn border border-ink text-ink hover:bg-ink hover:text-paper;
+    }
+
+    .btn-danger {
+        @apply btn border border-danger text-danger hover:bg-danger hover:text-white;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .field {
+        @apply w-full rounded-md border border-line bg-cream px-3.5 py-2.5 text-sm text-ink placeholder-muted/70 focus:border-ink focus:outline-none;
+    }
+
+    .label {
+        @apply mb-1.5 block text-xs font-semibold text-ink;
+    }
+
+    .field-error {
+        @apply mt-1.5 text-xs font-medium text-danger;
+    }
+
+    .badge-free {
+        @apply badge border-forest/30 bg-forest-soft text-forest;
+    }
+
+    .badge-accent {
+        @apply badge border-coral/30 bg-coral-soft text-coral-dark;
+    }
+
+    .alert-success {
+        @apply rounded-md border border-forest/30 bg-forest-soft px-4 py-3 text-sm text-forest;
+    }
+
+    .alert-error {
+        @apply rounded-md border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger;
+    }
+
+    .progress {
+        @apply h-1.5 w-full overflow-hidden rounded-full bg-sand;
+    }
+
+    .progress > div {
+        @apply h-full rounded-full bg-coral transition-all;
+    }
+
+    .table-wrap {
+        @apply overflow-hidden rounded-md border border-line bg-cream;
+    }
+
+    .table-head {
+        @apply border-b border-line bg-sand text-xs font-semibold uppercase tracking-wider text-muted;
+    }
+
+    .table-body {
+        @apply divide-y divide-line;
+    }
+
+    .page-title {
+        @apply font-serif text-3xl font-semibold text-ink sm:text-4xl;
+    }
+}
+

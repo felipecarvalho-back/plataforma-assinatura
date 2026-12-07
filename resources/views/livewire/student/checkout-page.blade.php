@@ -1,58 +1,58 @@
-<div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="mb-6">
-        <a href="{{ route('plans.index') }}" class="text-xs font-medium text-zinc-400 hover:text-white transition">
-            &larr; Voltar para planos
-        </a>
-    </div>
+<div class="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8">
+    <a href="{{ route('plans.index') }}" class="text-sm font-medium text-muted hover:text-ink">
+        &larr; Voltar para planos
+    </a>
 
-    <div class="grid gap-8 lg:grid-cols-12">
+    <div class="grid gap-12 lg:grid-cols-12">
         {{-- Payment Form --}}
-        <div class="lg:col-span-7 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 sm:p-8">
-            <div class="mb-6 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3.5 text-xs text-indigo-200">
-                <strong class="block font-semibold text-indigo-300">Ambiente de Pagamento Simulado</strong>
+        <div class="flex flex-col gap-6 lg:col-span-7">
+            <div class="flex flex-col gap-2">
+                <p class="eyebrow">Checkout</p>
+                <h1 class="page-title">Finalizar assinatura</h1>
+            </div>
+
+            <div class="rounded-md border border-coral/30 bg-coral-soft p-4 text-sm text-coral-dark">
+                <strong class="block font-semibold">Ambiente de Pagamento Simulado</strong>
                 Esta base está pronta para conectar Asaas, Mercado Pago ou Stripe via contrato <code>SubscriptionGateway</code>. Nenhuma cobrança real será feita.
             </div>
 
-            <h1 class="text-2xl font-bold text-white mb-6">Finalizar assinatura</h1>
-
-            <form wire:submit="subscribe" class="space-y-5">
+            <form wire:submit="subscribe" class="flex flex-col gap-5">
                 <div>
-                    <p class="text-xs font-medium text-zinc-300 mb-3">Forma de pagamento (simulada)</p>
+                    <p class="label mb-3">Forma de pagamento (simulada)</p>
                     <div class="grid gap-3 sm:grid-cols-3">
-                        <label class="flex items-center gap-2 rounded-xl border p-3 text-sm cursor-pointer transition {{ $paymentMethod === 'pix' ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-zinc-800 bg-zinc-950 text-zinc-400' }}">
-                            <input type="radio" wire:model.live="paymentMethod" value="pix" class="text-indigo-600 focus:ring-indigo-500">
+                        <label class="flex cursor-pointer items-center gap-2 rounded-md border p-3 text-sm transition {{ $paymentMethod === 'pix' ? 'border-ink bg-cream font-semibold text-ink' : 'border-line text-muted hover:border-ink' }}">
+                            <input type="radio" wire:model.live="paymentMethod" value="pix" class="accent-coral">
                             <span>PIX</span>
                         </label>
-                        <label class="flex items-center gap-2 rounded-xl border p-3 text-sm cursor-pointer transition {{ $paymentMethod === 'credit_card' ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-zinc-800 bg-zinc-950 text-zinc-400' }}">
-                            <input type="radio" wire:model.live="paymentMethod" value="credit_card" class="text-indigo-600 focus:ring-indigo-500">
+                        <label class="flex cursor-pointer items-center gap-2 rounded-md border p-3 text-sm transition {{ $paymentMethod === 'credit_card' ? 'border-ink bg-cream font-semibold text-ink' : 'border-line text-muted hover:border-ink' }}">
+                            <input type="radio" wire:model.live="paymentMethod" value="credit_card" class="accent-coral">
                             <span>Cartão</span>
                         </label>
-                        <label class="flex items-center gap-2 rounded-xl border p-3 text-sm cursor-pointer transition {{ $paymentMethod === 'boleto' ? 'border-indigo-500 bg-indigo-500/10 text-white' : 'border-zinc-800 bg-zinc-950 text-zinc-400' }}">
-                            <input type="radio" wire:model.live="paymentMethod" value="boleto" class="text-indigo-600 focus:ring-indigo-500">
+                        <label class="flex cursor-pointer items-center gap-2 rounded-md border p-3 text-sm transition {{ $paymentMethod === 'boleto' ? 'border-ink bg-cream font-semibold text-ink' : 'border-line text-muted hover:border-ink' }}">
+                            <input type="radio" wire:model.live="paymentMethod" value="boleto" class="accent-coral">
                             <span>Boleto</span>
                         </label>
                     </div>
                     @error('paymentMethod')
-                        <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
+                        <p class="field-error">{{ $message }}</p>
                     @enderror
                 </div>
 
                 @if ($paymentMethod === 'credit_card')
                     <div>
-                        <label for="cardHolder" class="block text-xs font-medium text-zinc-300 mb-1.5">Nome impresso no cartão</label>
+                        <label for="cardHolder" class="label">Nome impresso no cartão</label>
                         <input id="cardHolder"
                                type="text"
                                wire:model="cardHolder"
                                placeholder="NOME DO TITULAR"
-                               class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none">
+                               class="field">
                         @error('cardHolder')
-                            <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
+                            <p class="field-error">{{ $message }}</p>
                         @enderror
                     </div>
                 @endif
 
-                <button type="submit"
-                        class="w-full rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-500 transition cursor-pointer">
+                <button type="submit" class="btn-primary w-full py-3">
                     <span wire:loading.remove wire:target="subscribe">Confirmar assinatura ({{ $plan->formattedPrice() }})</span>
                     <span wire:loading wire:target="subscribe">Processando ativação...</span>
                 </button>
@@ -60,28 +60,27 @@
         </div>
 
         {{-- Order Summary --}}
-        <div class="lg:col-span-5 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 space-y-5 h-fit">
-            <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Resumo do plano</span>
-                <h2 class="mt-1 text-xl font-bold text-white">{{ $plan->name }}</h2>
+        <aside class="card flex h-fit flex-col gap-5 p-6 lg:col-span-5">
+            <div class="flex flex-col gap-1">
+                <span class="eyebrow">Resumo do plano</span>
+                <h2 class="font-serif text-2xl font-semibold">{{ $plan->name }}</h2>
                 @if ($plan->description)
-                    <p class="mt-1 text-xs text-zinc-400">{{ $plan->description }}</p>
+                    <p class="text-sm text-muted">{{ $plan->description }}</p>
                 @endif
             </div>
 
-            <div class="border-y border-zinc-800 py-4 flex items-baseline justify-between">
-                <span class="text-sm text-zinc-400">Cobrança {{ $plan->billing_cycle->label() }}</span>
-                <span class="text-2xl font-bold text-white">{{ $plan->formattedPrice() }}</span>
+            <div class="flex items-baseline justify-between border-y border-line py-4">
+                <span class="text-sm text-muted">Cobrança {{ $plan->billing_cycle->label() }}</span>
+                <span class="font-serif text-3xl font-semibold">{{ $plan->formattedPrice() }}</span>
             </div>
 
-            <ul class="space-y-2.5 text-xs text-zinc-300">
+            <ul class="flex flex-col divide-y divide-line text-sm">
                 @foreach ($plan->features ?? [] as $index => $feature)
-                    <li wire:key="checkout-feat-{{ $index }}" class="flex items-start gap-2">
-                        <span class="text-emerald-400 font-bold">&#10003;</span>
-                        <span>{{ $feature }}</span>
+                    <li wire:key="checkout-feat-{{ $index }}" class="py-2.5 first:pt-0 last:pb-0">
+                        {{ $feature }}
                     </li>
                 @endforeach
             </ul>
-        </div>
+        </aside>
     </div>
 </div>

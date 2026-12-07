@@ -1,72 +1,58 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ isset($title) ? $title.' — Admin DevStream' : 'Painel Admin — DevStream' }}</title>
+    <title>{{ isset($title) ? $title.' — Admin DevStream' : 'Admin — DevStream' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased">
+<body class="min-h-screen bg-paper text-ink antialiased selection:bg-coral selection:text-white">
     <div class="flex min-h-screen flex-col lg:flex-row">
-        <aside class="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-zinc-800 bg-zinc-900/60">
-            <div class="flex h-16 items-center justify-between px-5 border-b border-zinc-800">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">
-                        &lt;/&gt;
-                    </span>
-                    <div>
-                        <span class="block text-sm font-semibold text-white">DevStream</span>
-                        <span class="block text-[10px] uppercase tracking-wider text-indigo-400">Admin Studio</span>
-                    </div>
+        <aside class="w-full shrink-0 bg-ink text-paper lg:w-60">
+            <div class="flex h-16 items-center justify-between px-5">
+                <a href="{{ route('admin.dashboard') }}" class="font-serif text-xl font-bold">
+                    DevStream<span class="text-coral">.</span>
+                    <span class="ml-1 text-[10px] font-sans font-semibold uppercase tracking-widest text-paper/50">admin</span>
                 </a>
-                <a href="{{ route('home') }}" class="lg:hidden text-xs text-zinc-400 hover:text-white">Ver Site</a>
+                <a href="{{ route('home') }}" class="text-xs text-paper/60 hover:text-paper lg:hidden">Ver site</a>
             </div>
 
-            <nav class="flex lg:flex-col gap-1 p-3 overflow-x-auto">
-                <a href="{{ route('admin.dashboard') }}"
-                   class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap {{ request()->routeIs('admin.dashboard') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-zinc-400 hover:bg-zinc-800/70 hover:text-white' }} transition">
-                    Visão Geral
-                </a>
-                <a href="{{ route('admin.plans') }}"
-                   class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap {{ request()->routeIs('admin.plans') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-zinc-400 hover:bg-zinc-800/70 hover:text-white' }} transition">
-                    Planos
-                </a>
-                <a href="{{ route('admin.categories') }}"
-                   class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap {{ request()->routeIs('admin.categories') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-zinc-400 hover:bg-zinc-800/70 hover:text-white' }} transition">
-                    Trilhas / Categorias
-                </a>
-                <a href="{{ route('admin.courses') }}"
-                   class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap {{ request()->routeIs('admin.courses*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-zinc-400 hover:bg-zinc-800/70 hover:text-white' }} transition">
-                    Cursos &amp; Aulas
-                </a>
+            <nav class="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:pb-0">
+                @php
+                    $adminLinks = [
+                        ['route' => 'admin.dashboard', 'match' => 'admin.dashboard', 'label' => 'Visão geral'],
+                        ['route' => 'admin.plans', 'match' => 'admin.plans', 'label' => 'Planos'],
+                        ['route' => 'admin.categories', 'match' => 'admin.categories', 'label' => 'Trilhas'],
+                        ['route' => 'admin.courses', 'match' => 'admin.courses*', 'label' => 'Cursos e aulas'],
+                    ];
+                @endphp
+                @foreach ($adminLinks as $link)
+                    <a href="{{ route($link['route']) }}"
+                       class="whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium {{ request()->routeIs($link['match']) ? 'bg-paper text-ink' : 'text-paper/70 hover:bg-paper/10 hover:text-paper' }}">
+                        {{ $link['label'] }}
+                    </a>
+                @endforeach
 
-                <div class="hidden lg:block my-3 border-t border-zinc-800"></div>
-
-                <a href="{{ route('home') }}"
-                   class="hidden lg:flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-zinc-400 hover:bg-zinc-800/70 hover:text-white transition">
-                    &larr; Ver Plataforma
+                <a href="{{ route('home') }}" class="hidden rounded-md px-3 py-2 text-sm font-medium text-paper/50 hover:text-paper lg:mt-6 lg:block">
+                    ← Ver plataforma
                 </a>
             </nav>
         </aside>
 
-        <div class="flex-1 min-w-0 flex flex-col">
-            <header class="flex h-16 items-center justify-between border-b border-zinc-800 px-6 bg-zinc-950/60">
-                <h1 class="text-sm font-medium text-zinc-400">
-                    Painel Administrativo
-                </h1>
-                <div class="flex items-center gap-3">
-                    <span class="text-xs text-zinc-400">{{ auth()->user()?->name }}</span>
+        <div class="flex min-w-0 flex-1 flex-col">
+            <header class="flex h-16 items-center justify-between border-b border-line px-6">
+                <span class="text-sm text-muted">Painel administrativo</span>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-muted">{{ auth()->user()?->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition cursor-pointer">
-                            Sair
-                        </button>
+                        <button type="submit" class="btn-outline btn-sm">Sair</button>
                     </form>
                 </div>
             </header>
 
-            <main class="flex-1 p-6 lg:p-8 max-w-6xl w-full mx-auto">
+            <main class="mx-auto w-full max-w-6xl flex-1 p-6 lg:p-10">
                 {{ $slot }}
             </main>
         </div>
