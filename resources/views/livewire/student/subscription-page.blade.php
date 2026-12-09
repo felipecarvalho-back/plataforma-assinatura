@@ -1,105 +1,142 @@
-<div class="mx-auto flex max-w-5xl flex-col gap-12 px-4 py-12 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-2 border-b border-ink pb-8">
-        <p class="eyebrow">Faturamento &amp; Acesso</p>
-        <h1 class="page-title sm:text-5xl">Minha Assinatura</h1>
+<div class="max-w-5xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs border-b border-border-subtle pb-gutter-lg">
+        <span class="font-mono text-label-sm text-primary uppercase">/minha-assinatura · SubscriptionService</span>
+        <h1 class="font-display text-display-md-mobile sm:text-display-md text-on-surface">Minha Assinatura</h1>
     </div>
 
-    {{-- Current Subscription --}}
+    {{-- Current Subscription Card --}}
     @if ($activeSubscription)
-        <div class="card flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
-            <div class="flex flex-col gap-3">
-                <div class="flex items-center gap-3">
-                    <span class="{{ $activeSubscription->status === \App\Enums\SubscriptionStatus::Active ? 'badge-free' : 'badge-accent' }}">
-                        {{ $activeSubscription->status->label() }}
-                    </span>
-                    <span class="font-mono text-xs text-muted">Ref: {{ $activeSubscription->gateway_reference }}</span>
+        <section class="bg-surface-container-lowest border border-on-surface rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-border-subtle pb-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm">
+                        <h2 class="font-headline text-headline-lg text-on-surface">{{ $activeSubscription->plan?->name }}</h2>
+                        <span class="inline-flex items-center px-gutter-sm py-1 {{ $activeSubscription->status === \App\Enums\SubscriptionStatus::Active ? 'bg-success-container text-on-success-container border-success' : 'bg-warning-container text-on-warning-container border-warning' }} border rounded-none font-mono text-label-sm uppercase">
+                            {{ $activeSubscription->status->label() }}
+                        </span>
+                    </div>
+                    @if ($activeSubscription->plan?->description)
+                        <p class="font-body text-body-md text-on-surface-variant">{{ $activeSubscription->plan->description }}</p>
+                    @endif
                 </div>
 
-                <h2 class="font-serif text-3xl font-semibold">
-                    Plano {{ $activeSubscription->plan?->name }}
-                </h2>
+                @if ($activeSubscription->plan)
+                    <div class="text-left sm:text-right">
+                        <p class="font-headline text-display-md text-on-surface tabular-nums">
+                            {{ $activeSubscription->plan->formattedPrice() }}<span class="font-body text-body-md text-on-surface-variant">{{ $activeSubscription->plan->billing_cycle->shortSuffix() }}</span>
+                        </p>
+                        <span class="font-mono text-label-sm text-on-surface-variant uppercase">
+                            Ciclo {{ $activeSubscription->plan->billing_cycle->label() }}
+                        </span>
+                    </div>
+                @endif
+            </div>
 
-                <p class="text-sm text-muted">
-                    Início em {{ $activeSubscription->starts_at->format('d/m/Y') }} &middot;
-                    Acesso garantido até <strong class="text-ink">{{ $activeSubscription->ends_at->format('d/m/Y') }}</strong>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-label-sm text-on-surface-variant uppercase">Válida até (ends_at)</span>
+                    <span class="font-mono text-mono-md text-on-surface tabular-nums">{{ $activeSubscription->ends_at->format('d/m/Y') }}</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-label-sm text-on-surface-variant uppercase">Gateway &amp; Referência</span>
+                    <span class="font-mono text-mono-md text-on-surface">{{ $activeSubscription->gateway_reference ?? $activeSubscription->gateway }}</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-label-sm text-on-surface-variant uppercase">Renovação automática</span>
+                    <span class="font-body text-body-md text-on-surface">
+                        @if ($activeSubscription->canceled_at)
+                            Cancelada em {{ $activeSubscription->canceled_at->format('d/m/Y') }}
+                        @else
+                            Ativada
+                        @endif
+                    </span>
+                </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-border-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+                <p class="font-body text-body-sm text-on-surface-variant max-w-lg">
+                    Ao cancelar a renovação, seu acesso às aulas exclusivas permanece ativo até {{ $activeSubscription->ends_at->format('d/m/Y') }}.
                 </p>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <a href="{{ route('plans.index') }}"
+                       class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-surface-container-lowest text-on-surface rounded-none border border-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                        Trocar de plano
+                    </a>
 
-                @if ($activeSubscription->canceled_at)
-                    <p class="text-sm text-coral-dark">
-                        Renovação cancelada em {{ $activeSubscription->canceled_at->format('d/m/Y') }}. Seu acesso continua liberado até o fim do período vigente.
-                    </p>
-                @endif
+                    @if ($activeSubscription->status === \App\Enums\SubscriptionStatus::Active)
+                        <button type="button"
+                                wire:click="cancelSubscription"
+                                wire:confirm="Tem certeza que deseja cancelar a renovação? Você manterá acesso até o fim do período atual."
+                                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-surface-container-lowest text-error rounded-none border border-error font-label text-label-lg hover:bg-error-container transition-colors duration-state-change cursor-pointer">
+                            Cancelar renovação
+                        </button>
+                    @endif
+                </div>
             </div>
-
-            <div class="flex flex-wrap items-center gap-3">
-                <a href="{{ route('plans.index') }}" class="btn-outline btn-sm">Trocar de plano</a>
-
-                @if ($activeSubscription->status === \App\Enums\SubscriptionStatus::Active)
-                    <button type="button"
-                            wire:click="cancelSubscription"
-                            wire:confirm="Tem certeza que deseja cancelar a renovação? Você manterá acesso até o fim do período atual."
-                            class="btn-danger btn-sm">
-                        Cancelar renovação
-                    </button>
-                @endif
-            </div>
-        </div>
+        </section>
     @else
-        <div class="card flex flex-col gap-4 p-8">
-            <h2 class="font-serif text-2xl font-semibold">Você ainda não possui assinatura ativa</h2>
-            <p class="max-w-lg text-muted">
-                Escolha um plano abaixo para liberar instantaneamente todo o catálogo de cursos de TI.
+        <section class="bg-surface-container-lowest border border-on-surface rounded-sm p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-on-surface">Você ainda não possui assinatura ativa</h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-xl">
+                Escolha um plano abaixo para liberar imediatamente todas as trilhas, módulos e aulas exclusivas da plataforma.
             </p>
-            <div class="flex flex-wrap gap-3 pt-2">
+            <div class="flex flex-wrap gap-gutter-md pt-gutter-xs">
                 @foreach ($availablePlans as $plan)
                     <a wire:key="sub-plan-{{ $plan->id }}"
                        href="{{ route('subscriptions.checkout', $plan) }}"
-                       class="btn-primary">
+                       class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-none font-label text-label-lg transition-colors duration-state-change {{ $plan->is_featured ? 'bg-primary text-on-primary border border-primary hover:bg-primary-container' : 'bg-surface-container-lowest text-on-surface border border-on-surface hover:bg-surface-container-low' }}">
                         Assinar {{ $plan->name }} ({{ $plan->formattedPrice() }})
                     </a>
                 @endforeach
             </div>
-        </div>
+        </section>
     @endif
 
-    {{-- History --}}
-    <section class="flex flex-col gap-4">
-        <h2 class="font-serif text-2xl font-semibold">Histórico de Assinaturas</h2>
+    {{-- Billing History --}}
+    <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface">Histórico de assinaturas</h2>
 
         @if ($subscriptions->isEmpty())
-            <p class="text-sm text-muted">Nenhuma assinatura registrada até o momento.</p>
+            <p class="font-body text-body-md text-on-surface-variant">Nenhuma assinatura registrada até o momento.</p>
         @else
-            <div class="table-wrap">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
-                        <thead class="table-head">
-                            <tr>
-                                <th class="px-5 py-3.5">Plano</th>
-                                <th class="px-5 py-3.5">Status</th>
-                                <th class="px-5 py-3.5">Período</th>
-                                <th class="px-5 py-3.5">Referência</th>
+            <div class="w-full overflow-x-auto bg-surface-container-lowest border border-border-subtle rounded-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low border-b border-border-subtle">
+                            <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant uppercase">Período</th>
+                            <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant uppercase">Plano</th>
+                            <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant uppercase">Referência</th>
+                            <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant uppercase">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border-subtle">
+                        @foreach ($subscriptions as $sub)
+                            <tr wire:key="sub-history-{{ $sub->id }}" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                                <td class="px-gutter-md py-4 font-mono text-mono-md text-on-surface tabular-nums">
+                                    {{ $sub->starts_at->format('d/m/Y') }} — {{ $sub->ends_at->format('d/m/Y') }}
+                                </td>
+                                <td class="px-gutter-md py-4 font-body text-body-md text-on-surface">
+                                    {{ $sub->plan?->name ?? 'Plano removido' }}
+                                </td>
+                                <td class="px-gutter-md py-4 font-mono text-mono-md text-on-surface-variant">
+                                    {{ $sub->gateway_reference ?? '-' }}
+                                </td>
+                                <td class="px-gutter-md py-4">
+                                    @php
+                                        $badgeClasses = match ($sub->status) {
+                                            \App\Enums\SubscriptionStatus::Active => 'bg-success-container text-on-success-container border-success',
+                                            \App\Enums\SubscriptionStatus::Canceled => 'bg-warning-container text-on-warning-container border-warning',
+                                            \App\Enums\SubscriptionStatus::Expired => 'bg-error-container text-on-error-container border-error',
+                                        };
+                                    @endphp
+                                    <span class="inline-flex items-center px-gutter-sm py-1 {{ $badgeClasses }} border rounded-none font-mono text-label-sm uppercase">
+                                        {{ $sub->status->label() }}
+                                    </span>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody class="table-body">
-                            @foreach ($subscriptions as $sub)
-                                <tr wire:key="sub-history-{{ $sub->id }}">
-                                    <td class="px-5 py-4 font-medium text-ink">
-                                        {{ $sub->plan?->name ?? 'Plano removido' }}
-                                    </td>
-                                    <td class="px-5 py-4">
-                                        <span class="badge">{{ $sub->status->label() }}</span>
-                                    </td>
-                                    <td class="px-5 py-4 text-xs text-muted">
-                                        {{ $sub->starts_at->format('d/m/Y') }} &mdash; {{ $sub->ends_at->format('d/m/Y') }}
-                                    </td>
-                                    <td class="px-5 py-4 font-mono text-xs text-muted">
-                                        {{ $sub->gateway_reference ?? '-' }}
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
         @endif
     </section>

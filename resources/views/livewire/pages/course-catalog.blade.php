@@ -1,99 +1,128 @@
-<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div class="flex max-w-3xl flex-col gap-4">
-            <p class="eyebrow">Catálogo de Tecnologia</p>
-            <h1 class="font-serif text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">Cursos &amp; Trilhas</h1>
-            <p class="text-base text-muted">
-                Filtre por trilha, nível ou palavra-chave. A primeira aula de cada curso tem prévia gratuita.
-            </p>
+<div class="max-w-7xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+    {{-- Page Title & URL Synced Filter Bar --}}
+    <section class="border-b border-border-subtle pb-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-primary uppercase">/cursos · Busca Reativa</span>
+                <h1 class="font-display text-display-md-mobile sm:text-display-md text-on-surface">Catálogo de Cursos</h1>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+                <p class="font-mono text-mono-md text-on-surface-variant tabular-nums">
+                    {{ $courses->total() }} {{ $courses->total() === 1 ? 'curso encontrado' : 'cursos encontrados' }}
+                </p>
+                @if ($search !== '' || $category !== '' || $level !== '')
+                    <button type="button"
+                            wire:click="clearFilters"
+                            class="inline-flex items-center justify-center px-gutter-md py-1.5 bg-surface-container-lowest text-on-surface rounded-none border border-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+                        Limpar filtros
+                    </button>
+                @endif
+            </div>
         </div>
 
-        @if ($search !== '' || $category !== '' || $level !== '')
-            <button type="button" wire:click="clearFilters" class="btn-outline btn-sm self-start">
-                Limpar filtros
-            </button>
-        @endif
-    </div>
+        {{-- Reactive Search + Track + Level Filters --}}
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end bg-surface-container-low border border-border-subtle p-gutter-md">
+            <div class="md:col-span-5">
+                <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface">Buscar curso ou tecnologia</span>
+                    <div class="relative flex items-center">
+                        <span class="material-symbols-outlined text-on-surface-variant text-title-lg absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                        <input type="search"
+                               wire:model.live.debounce.300ms="search"
+                               placeholder="Ex.: Laravel, Livewire, SQL, Docker..."
+                               class="w-full pl-10 pr-gutter-md py-2.5 bg-surface-container-lowest text-on-surface border border-border-subtle rounded-none font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    </div>
+                </label>
+            </div>
 
-    {{-- Search & Level Filter --}}
-    <div class="mb-6 grid gap-4 border-t border-ink pt-6 md:grid-cols-12">
-        <div class="md:col-span-8">
-            <input type="search"
-                   wire:model.live.debounce.300ms="search"
-                   placeholder="Buscar por curso, tecnologia ou instrutor..."
-                   class="field">
+            <div class="md:col-span-4">
+                <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface">Trilha / Categoria</span>
+                    <select wire:model.live="category"
+                            class="w-full px-gutter-md py-2.5 bg-surface-container-lowest text-on-surface border border-border-subtle rounded-none font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                        <option value="">Todas as trilhas</option>
+                        @foreach ($categories as $cat)
+                            <option wire:key="cat-opt-{{ $cat->id }}" value="{{ $cat->slug }}">
+                                {{ $cat->name }} ({{ $cat->courses_count }})
+                            </option>
+                        @endforeach
+                    </select>
+                </label>
+            </div>
+
+            <div class="md:col-span-3">
+                <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface">Nível</span>
+                    <select wire:model.live="level"
+                            class="w-full px-gutter-md py-2.5 bg-surface-container-lowest text-on-surface border border-border-subtle rounded-none font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                        <option value="">Todos os níveis</option>
+                        @foreach ($levels as $courseLevel)
+                            <option wire:key="level-opt-{{ $courseLevel->value }}" value="{{ $courseLevel->value }}">
+                                {{ $courseLevel->label() }}
+                            </option>
+                        @endforeach
+                    </select>
+                </label>
+            </div>
         </div>
-        <div class="md:col-span-4">
-            <select wire:model.live="level" class="field">
-                <option value="">Todos os níveis</option>
-                @foreach ($levels as $courseLevel)
-                    <option wire:key="level-{{ $courseLevel->value }}" value="{{ $courseLevel->value }}">
-                        {{ $courseLevel->label() }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-    </div>
+    </section>
 
-    {{-- Category filter --}}
-    <div class="mb-10 flex flex-wrap gap-x-6 gap-y-2 border-b border-line pb-3">
-        <button type="button"
-                wire:click="selectCategory('')"
-                class="cursor-pointer border-b-2 pb-1 text-sm font-medium {{ $category === '' ? 'border-coral text-ink' : 'border-transparent text-muted hover:text-ink' }}">
-            Todas as trilhas
-        </button>
-        @foreach ($categories as $cat)
-            <button type="button"
-                    wire:key="cat-pill-{{ $cat->id }}"
-                    wire:click="selectCategory('{{ $cat->slug }}')"
-                    class="cursor-pointer border-b-2 pb-1 text-sm font-medium {{ $category === $cat->slug ? 'border-coral text-ink' : 'border-transparent text-muted hover:text-ink' }}">
-                {{ $cat->name }} ({{ $cat->courses_count }})
-            </button>
-        @endforeach
-    </div>
-
-    {{-- Course list --}}
+    {{-- Course Grid --}}
     @if ($courses->isEmpty())
-        <div class="flex flex-col items-start gap-2 border-y border-line py-16">
-            <p class="font-serif text-2xl font-semibold text-ink">Nenhum curso encontrado com esses filtros.</p>
-            <p class="text-sm text-muted">Tente ajustar sua busca ou limpar os filtros selecionados.</p>
-            <button type="button" wire:click="clearFilters" class="btn-primary mt-3">
+        <div class="bg-surface-container-lowest border border-border-subtle rounded-sm p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <p class="font-headline text-headline-md text-on-surface">Nenhum curso encontrado com esses filtros.</p>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md">
+                Ajuste os termos de busca ou limpe os filtros ativos para explorar todas as trilhas disponíveis.
+            </p>
+            <button type="button"
+                    wire:click="clearFilters"
+                    class="inline-flex items-center justify-center px-gutter-lg py-2.5 bg-primary text-on-primary rounded-none border border-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change cursor-pointer">
                 Mostrar todos os cursos
             </button>
         </div>
     @else
-        <div class="grid gap-x-12 md:grid-cols-2">
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
             @foreach ($courses as $course)
-                <article wire:key="catalog-course-{{ $course->id }}"
-                         class="flex flex-col gap-3 border-t border-line py-6">
-                    <div class="flex items-center justify-between gap-2 text-xs">
-                        <span class="font-semibold uppercase tracking-[0.14em] text-coral">{{ $course->category?->name }}</span>
-                        <span class="badge">{{ $course->level->label() }}</span>
+                <a wire:key="catalog-course-{{ $course->id }}"
+                   href="{{ route('courses.show', $course) }}"
+                   class="group bg-surface-container-lowest border border-border-subtle rounded-sm flex flex-col overflow-hidden h-full transition-colors duration-state-change hover:border-on-surface">
+                    <div class="aspect-video w-full bg-surface-container-high border-b border-border-subtle overflow-hidden">
+                        <img src="{{ $course->coverImageUrl() }}"
+                             alt="{{ $course->title }}"
+                             class="w-full h-full object-cover">
                     </div>
 
-                    <h2 class="font-serif text-2xl font-semibold leading-snug text-ink">
-                        <a href="{{ route('courses.show', $course) }}" class="hover:text-coral">
-                            {{ $course->title }}
-                        </a>
-                    </h2>
+                    <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                        <div class="flex flex-col gap-gutter-sm">
+                            <div class="flex items-center justify-between gap-gutter-sm">
+                                <span class="font-mono text-label-sm text-primary uppercase">
+                                    {{ $course->category?->name }}
+                                </span>
+                                <span class="inline-flex items-center px-gutter-sm py-1 bg-surface-container text-on-surface border border-border-subtle rounded-none font-mono text-label-sm uppercase">
+                                    {{ $course->level->label() }}
+                                </span>
+                            </div>
 
-                    <p class="line-clamp-3 grow text-sm text-muted">{{ $course->summary }}</p>
+                            <h2 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                                {{ $course->title }}
+                            </h2>
 
-                    <p class="text-xs text-muted">
-                        Instrutor: <span class="font-medium text-ink">{{ $course->instructor_name }}</span>
-                    </p>
+                            <p class="font-body text-body-md text-on-surface-variant">
+                                {{ $course->summary }}
+                            </p>
+                        </div>
 
-                    <div class="flex items-center justify-between text-xs text-muted">
-                        <span>{{ $course->lessons_count }} aulas &middot; {{ $course->estimated_hours }}h</span>
-                        <a href="{{ route('courses.show', $course) }}" class="font-semibold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:text-coral">
-                            Acessar curso &rarr;
-                        </a>
+                        <div class="flex items-center justify-between pt-gutter-sm border-t border-border-subtle font-mono text-label-sm text-on-surface-variant tabular-nums">
+                            <span>{{ $course->lessons_count }} aulas · {{ $course->estimated_hours }}h · {{ $course->instructor_name }}</span>
+                            <span class="text-success">Prévia grátis</span>
+                        </div>
                     </div>
-                </article>
+                </a>
             @endforeach
-        </div>
+        </section>
 
-        <div class="mt-10">
+        <div>
             {{ $courses->links() }}
         </div>
     @endif

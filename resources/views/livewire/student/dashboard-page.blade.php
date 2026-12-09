@@ -1,122 +1,155 @@
-<div class="mx-auto flex max-w-7xl flex-col gap-14 px-4 py-12 sm:px-6 lg:px-8">
-    {{-- Header & Subscription Banner --}}
-    <div class="flex flex-col gap-8 border-b border-ink pb-10 lg:flex-row lg:items-end lg:justify-between">
-        <div class="flex flex-col gap-2">
-            <p class="eyebrow">Área do Aluno</p>
-            <h1 class="page-title sm:text-5xl">Olá, {{ $user->name }}</h1>
-            <p class="max-w-xl text-muted">Acompanhe seu ritmo de estudos e acesse suas formações.</p>
+<div class="max-w-7xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+    {{-- Greeting & Summary --}}
+    <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-border-subtle pb-gutter-lg">
+            <span class="font-mono text-label-sm text-primary uppercase">/painel · Área do Aluno</span>
+            <h1 class="font-display text-display-md-mobile sm:text-display-md text-on-surface">
+                Olá, {{ $user->name }}. Bom retorno aos estudos.
+            </h1>
         </div>
 
-        @if ($activeSubscription)
-            <div class="card flex items-center justify-between gap-6 px-5 py-4">
-                <div class="flex flex-col gap-0.5">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-forest">Assinatura {{ $activeSubscription->status->label() }}</p>
-                    <p class="font-serif text-lg font-semibold">{{ $activeSubscription->plan?->name }}</p>
-                    <p class="text-xs text-muted">Acesso válido até {{ $activeSubscription->ends_at->format('d/m/Y') }}</p>
-                </div>
-                <a href="{{ route('student.subscription') }}" class="btn-outline btn-sm shrink-0">Gerenciar</a>
-            </div>
-        @else
-            <div class="card flex items-center justify-between gap-6 px-5 py-4">
-                <div class="flex flex-col gap-0.5">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-coral">Plano gratuito</p>
-                    <p class="font-serif text-lg font-semibold">Você ainda não tem uma assinatura ativa</p>
-                    <p class="text-xs text-muted">Desbloqueie todos os módulos e aulas agora mesmo.</p>
-                </div>
-                <a href="{{ route('plans.index') }}" class="btn-primary btn-sm shrink-0">Ver planos</a>
-            </div>
-        @endif
-    </div>
+        {{-- 3 KPI Cards --}}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-surface-container-lowest border border-border-subtle rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+                <span class="font-mono text-label-sm text-on-surface-variant uppercase">Aulas Concluídas</span>
+                <p class="font-headline text-display-md text-on-surface tabular-nums">{{ $completedLessonsCount }}</p>
+                <span class="font-body text-body-sm text-on-surface-variant">Progresso registrado na plataforma</span>
+            </article>
 
-    {{-- Stats --}}
-    <dl class="grid divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div class="flex flex-col gap-2 py-6 sm:pr-6">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Aulas concluídas</dt>
-            <dd class="font-serif text-5xl font-semibold">{{ $completedLessonsCount }}</dd>
-        </div>
-        <div class="flex flex-col gap-2 py-6 sm:px-6">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Cursos disponíveis</dt>
-            <dd class="font-serif text-5xl font-semibold">{{ $courses->count() }}</dd>
-        </div>
-        <div class="flex flex-col gap-2 py-6 sm:pl-6">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Status da assinatura</dt>
-            <dd class="font-serif text-3xl font-semibold {{ $activeSubscription ? 'text-forest' : 'text-coral-dark' }}">
-                {{ $activeSubscription ? $activeSubscription->status->label() : 'Sem plano ativo' }}
-            </dd>
-        </div>
-    </dl>
-
-    {{-- Recent Activity --}}
-    @if ($recentProgress->isNotEmpty())
-        <section class="flex flex-col gap-5">
-            <h2 class="font-serif text-2xl font-semibold">Continuar de onde você parou</h2>
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($recentProgress as $progress)
-                    @if ($progress->lesson?->module?->course)
-                        <a wire:key="recent-progress-{{ $progress->id }}"
-                           href="{{ route('lessons.show', [$progress->lesson->module->course, $progress->lesson]) }}"
-                           class="card-link flex flex-col justify-between gap-4 p-4">
-                            <div class="flex flex-col gap-1">
-                                <span class="eyebrow">{{ $progress->lesson->module->course->title }}</span>
-                                <h3 class="line-clamp-2 font-serif text-lg font-semibold leading-snug">{{ $progress->lesson->title }}</h3>
-                            </div>
-                            <div class="flex items-center justify-between text-xs text-muted">
-                                <span>{{ $progress->completed_at ? 'Concluída' : 'Em andamento' }}</span>
-                                <span class="font-semibold text-coral-dark">Retomar &rarr;</span>
-                            </div>
-                        </a>
+            <article class="bg-surface-container-lowest border border-border-subtle rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-mono text-label-sm text-on-surface-variant uppercase">Assinatura</span>
+                    @if ($activeSubscription)
+                        <span class="inline-flex items-center px-gutter-sm py-0.5 {{ $activeSubscription->status === \App\Enums\SubscriptionStatus::Active ? 'bg-success-container text-on-success-container border-success' : 'bg-warning-container text-on-warning-container border-warning' }} border rounded-none font-mono text-label-sm uppercase">
+                            {{ $activeSubscription->status->label() }}
+                        </span>
+                    @else
+                        <span class="inline-flex items-center px-gutter-sm py-0.5 bg-surface-container text-on-surface-variant border border-border-subtle rounded-none font-mono text-label-sm uppercase">
+                            Sem plano
+                        </span>
                     @endif
-                @endforeach
-            </div>
-        </section>
-    @endif
+                </div>
 
-    {{-- Courses with Progress --}}
-    <section class="flex flex-col gap-5">
-        <div class="flex items-end justify-between border-b border-line pb-3">
-            <h2 class="font-serif text-2xl font-semibold">Cursos para sua evolução</h2>
-            <a href="{{ route('courses.index') }}" class="text-sm font-semibold text-coral-dark hover:text-ink">
-                Catálogo completo &rarr;
-            </a>
-        </div>
-
-        <div class="divide-y divide-line">
-            @foreach ($courses as $course)
-                @php
-                    $percent = $courseProgress[$course->id] ?? 0;
-                @endphp
-                <div wire:key="dash-course-{{ $course->id }}"
-                     class="grid items-center gap-4 py-6 md:grid-cols-12 md:gap-8">
-                    <div class="flex flex-col gap-2 md:col-span-6">
-                        <div class="flex items-center gap-3 text-xs">
-                            <span class="badge">{{ $course->category?->name }}</span>
-                            <span class="text-muted">{{ $course->lessons_count }} aulas</span>
-                        </div>
-                        <h3 class="font-serif text-2xl font-semibold leading-snug">
-                            <a href="{{ route('courses.show', $course) }}" class="hover:text-coral-dark">
-                                {{ $course->title }}
-                            </a>
-                        </h3>
-                        <p class="line-clamp-2 text-sm text-muted">{{ $course->summary }}</p>
-                    </div>
-
-                    <div class="flex flex-col gap-2 md:col-span-4">
-                        <div class="flex items-center justify-between text-xs text-muted">
-                            <span>Progresso</span>
-                            <span class="font-semibold text-ink">{{ $percent }}%</span>
-                        </div>
-                        <div class="progress">
-                            <div style="width: {{ $percent }}%"></div>
-                        </div>
-                    </div>
-
-                    <div class="md:col-span-2 md:text-right">
-                        <a href="{{ route('courses.show', $course) }}" class="btn-outline btn-sm">
-                            {{ $percent > 0 ? 'Continuar curso' : 'Abrir curso' }}
+                @if ($activeSubscription)
+                    <p class="font-headline text-headline-lg text-on-surface">{{ $activeSubscription->plan?->name }}</p>
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                        <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">
+                            Válida até {{ $activeSubscription->ends_at->format('d/m/Y') }}
+                        </span>
+                        <a href="{{ route('student.subscription') }}" class="font-label text-label-md text-primary hover:underline">
+                            Gerenciar →
                         </a>
                     </div>
-                </div>
+                @else
+                    <p class="font-headline text-headline-md text-on-surface">Acesso apenas a prévias</p>
+                    <a href="{{ route('plans.index') }}" class="font-label text-label-md text-primary hover:underline">
+                        Conhecer planos →
+                    </a>
+                @endif
+            </article>
+
+            <article class="bg-surface-container-lowest border border-border-subtle rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+                <span class="font-mono text-label-sm text-on-surface-variant uppercase">Cursos Publicados</span>
+                <p class="font-headline text-display-md text-on-surface tabular-nums">{{ $courses->count() }}</p>
+                <span class="font-body text-body-sm text-on-surface-variant">Disponíveis no catálogo técnico</span>
+            </article>
+        </div>
+    </section>
+
+    {{-- Progress by Course & Recent Lessons --}}
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        {{-- Course Progress --}}
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Progresso por curso</h2>
+                <a href="{{ route('courses.index') }}" class="font-label text-label-md text-primary hover:underline">
+                    Ver catálogo →
+                </a>
+            </div>
+
+            @foreach ($courses as $course)
+                @php $percent = $courseProgress[$course->id] ?? 0; @endphp
+                <article wire:key="dash-course-{{ $course->id }}"
+                         class="bg-surface-container-lowest border border-border-subtle rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+                    <div class="flex items-start justify-between gap-gutter-md">
+                        <div class="flex flex-col gap-gutter-xs">
+                            <span class="font-mono text-label-sm text-primary uppercase">
+                                {{ $course->category?->name }}
+                            </span>
+                            <h3 class="font-headline text-headline-md text-on-surface">
+                                <a href="{{ route('courses.show', $course) }}" class="hover:text-primary transition-colors duration-state-change">
+                                    {{ $course->title }}
+                                </a>
+                            </h3>
+                        </div>
+                        <span class="font-mono text-label-sm text-on-surface tabular-nums shrink-0">{{ $percent }}%</span>
+                    </div>
+
+                    <div class="w-full h-2 bg-surface-container-highest overflow-hidden">
+                        <div class="h-full bg-primary transition-all" style="width: {{ $percent }}%"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-gutter-xs">
+                        <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">
+                            {{ $course->lessons_count }} aulas · {{ $course->estimated_hours }}h
+                        </span>
+
+                        @if ($percent > 0)
+                            <a href="{{ route('courses.show', $course) }}"
+                               class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2 bg-primary text-on-primary rounded-none border border-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                                <span>Continuar curso</span>
+                            </a>
+                        @else
+                            <a href="{{ route('courses.show', $course) }}"
+                               class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2 bg-surface-container-lowest text-on-surface rounded-none border border-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                                <span>Abrir curso</span>
+                            </a>
+                        @endif
+                    </div>
+                </article>
             @endforeach
+        </div>
+
+        {{-- Recently Accessed Lessons --}}
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Últimas aulas acessadas</h2>
+
+            @if ($recentProgress->isEmpty())
+                <div class="bg-surface-container-lowest border border-border-subtle rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+                    <p class="font-body text-body-md text-on-surface-variant">
+                        Você ainda não iniciou nenhuma aula. Escolha um curso ao lado ou comece por uma prévia gratuita.
+                    </p>
+                    <a href="{{ route('courses.index') }}" class="font-label text-label-md text-primary hover:underline">
+                        Explorar catálogo →
+                    </a>
+                </div>
+            @else
+                <div class="bg-surface-container-lowest border border-border-subtle rounded-sm divide-y divide-border-subtle">
+                    @foreach ($recentProgress as $progress)
+                        @if ($progress->lesson?->module?->course)
+                            <a wire:key="recent-progress-{{ $progress->id }}"
+                               href="{{ route('lessons.show', [$progress->lesson->module->course, $progress->lesson]) }}"
+                               class="p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+                                <div class="flex flex-col gap-gutter-xs min-w-0">
+                                    <span class="font-label text-label-lg text-on-surface truncate">
+                                        {{ $progress->lesson->title }}
+                                    </span>
+                                    <span class="font-body text-body-sm text-on-surface-variant truncate">
+                                        {{ $progress->lesson->module->course->title }} · {{ $progress->completed_at ? 'Concluída' : 'Em andamento' }}
+                                    </span>
+                                </div>
+
+                                @if ($progress->completed_at)
+                                    <span class="material-symbols-outlined text-success text-title-lg shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+                                @else
+                                    <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">play_circle</span>
+                                @endif
+                            </a>
+                        @endif
+                    @endforeach
+                </div>
+            @endif
         </div>
     </section>
 </div>
