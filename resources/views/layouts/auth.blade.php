@@ -3,38 +3,30 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ isset($title) ? $title.' — DevStream' : 'Acesso — DevStream' }}</title>
+    <title>{{ isset($title) ? $title.' — DevStream' : 'Entrar e Cadastro — DevStream' }}</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="min-h-screen bg-paper text-ink antialiased selection:bg-coral selection:text-white">
-    <div class="grid min-h-screen lg:grid-cols-2">
-        <aside class="hidden flex-col justify-between bg-ink p-12 text-paper lg:flex">
-            <a href="{{ route('home') }}" class="font-serif text-2xl font-bold">DevStream<span class="text-coral">.</span></a>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+    <div class="min-h-screen flex flex-col justify-between p-page-margin">
+        <header class="max-w-md w-full mx-auto pt-gutter-lg flex items-center justify-between">
+            <a href="{{ route('home') }}" class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="w-3 h-3 bg-primary inline-block" aria-hidden="true"></span>
+                <span class="font-headline text-headline-md text-on-surface">DevStream</span>
+            </a>
+            <a href="{{ route('courses.index') }}" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+                ← Voltar ao catálogo
+            </a>
+        </header>
 
-            <div>
-                <p class="font-serif text-4xl font-semibold leading-tight">
-                    Aprenda o que o mercado realmente usa.
-                </p>
-                <p class="mt-4 max-w-md text-sm text-paper/60">
-                    Trilhas de back-end, front-end, DevOps e dados. Comece pelas aulas gratuitas e assine quando fizer sentido.
-                </p>
-            </div>
+        <main class="max-w-md w-full mx-auto my-gutter-xl flex flex-col gap-gutter-lg">
+            {{ $slot }}
+        </main>
 
-            <p class="text-xs text-paper/40">© {{ date('Y') }} DevStream</p>
-        </aside>
-
-        <div class="flex items-center justify-center px-4 py-12">
-            <div class="w-full max-w-md">
-                <a href="{{ route('home') }}" class="mb-8 block font-serif text-2xl font-bold lg:hidden">DevStream<span class="text-coral">.</span></a>
-
-                {{ $slot }}
-
-                <p class="mt-8 text-xs text-muted">
-                    <a href="{{ route('home') }}" class="underline underline-offset-4 hover:text-ink">← Voltar para o início</a>
-                </p>
-            </div>
-        </div>
+        <footer class="max-w-md w-full mx-auto pb-gutter-lg text-center">
+            <span class="font-body text-body-sm text-on-surface-variant">DevStream · Plataforma de Assinatura de Cursos de TI</span>
+        </footer>
     </div>
 
     @livewireScripts

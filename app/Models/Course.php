@@ -126,4 +126,20 @@ class Course extends Model
 
         return (int) min(100, round(($completedCount / $totalLessons) * 100));
     }
+
+    public function coverImageUrl(): string
+    {
+        if ($this->thumbnail_url !== null && $this->thumbnail_url !== '') {
+            return $this->thumbnail_url;
+        }
+
+        $categorySlug = $this->relationLoaded('category') ? $this->category->slug : '';
+
+        return match (true) {
+            str_contains($categorySlug, 'front') => asset('images/course_livewire.jpg'),
+            str_contains($categorySlug, 'devops') => asset('images/course_devops.jpg'),
+            str_contains($categorySlug, 'dados') => asset('images/course_postgres.jpg'),
+            default => asset('images/course_laravel.jpg'),
+        };
+    }
 }

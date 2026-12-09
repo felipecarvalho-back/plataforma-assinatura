@@ -1,25 +1,167 @@
-﻿@import 'tailwindcss';
+@import 'tailwindcss';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    /* Colors — DevStream Editorial (Google Stitch) */
+    --color-primary: #760009;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #991B1B;
+    --color-on-primary-container: #FFAAA1;
+    --color-secondary: #515F74;
+    --color-on-secondary: #FFFFFF;
+    --color-secondary-container: #D5E3FC;
+    --color-on-secondary-container: #57657A;
+    --color-tertiary: #003A5C;
+    --color-on-tertiary: #FFFFFF;
+    --color-tertiary-container: #00527F;
+    --color-on-tertiary-container: #8CC5F8;
+    --color-error: #BA1A1A;
+    --color-on-error: #FFFFFF;
+    --color-error-container: #FFDAD6;
+    --color-on-error-container: #93000A;
+    --color-success: #006D30;
+    --color-on-success: #FFFFFF;
+    --color-success-container: #95F8A7;
+    --color-on-success-container: #00210A;
+    --color-warning: #9B4500;
+    --color-on-warning: #FFFFFF;
+    --color-warning-container: #FFDBCA;
+    --color-on-warning-container: #331200;
+    --color-background: #FFF8F5;
+    --color-on-background: #1F1B17;
+    --color-surface: #FFF8F5;
+    --color-surface-dim: #E2D8D2;
+    --color-surface-bright: #FFF8F5;
+    --color-surface-container-lowest: #FFFFFF;
+    --color-surface-container-low: #FCF2EB;
+    --color-surface-container: #F6ECE6;
+    --color-surface-container-high: #F0E6E0;
+    --color-surface-container-highest: #EAE1DA;
+    --color-on-surface: #1F1B17;
+    --color-surface-variant: #FEDAD6;
+    --color-on-surface-variant: #59413E;
+    --color-outline: #8D706D;
+    --color-outline-variant: #E1BFBB;
+    --color-border-subtle: #CEC5BF;
+    --color-inverse-surface: #342F2B;
+    --color-inverse-on-surface: #F9EFE8;
+    --color-inverse-primary: #FFB4AC;
 
-    --color-paper: #f7f3ec;
-    --color-cream: #fffdf8;
-    --color-ink: #1c1b18;
-    --color-muted: #6f6a60;
-    --color-line: #e2dbcd;
-    --color-sand: #efe8da;
-    --color-coral: #e4572e;
-    --color-coral-dark: #c4421d;
-    --color-coral-soft: #fbe6dd;
-    --color-forest: #2f6b4a;
-    --color-forest-soft: #e1eee6;
-    --color-danger: #b3321f;
-    --color-danger-soft: #f8e1dc;
+    /* Border Radius */
+    --radius-none: 0px;
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-full: 9999px;
+
+    /* Spacing Scale */
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-section: 48px;
+    --spacing-section-lg: 64px;
+    --spacing-page-margin: 24px;
+
+    /* Font Families */
+    --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Lora', Georgia, serif;
+    --font-display: 'Lora', Georgia, serif;
+    --font-headline: 'Lora', Georgia, serif;
+    --font-title: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Space Mono', ui-monospace, monospace;
+
+    /* Typography Scale */
+    --text-display-lg: 48px;
+    --text-display-lg--line-height: 54px;
+    --text-display-lg--letter-spacing: -0.75px;
+    --text-display-lg--font-weight: 600;
+
+    --text-display-lg-mobile: 32px;
+    --text-display-lg-mobile--line-height: 38px;
+    --text-display-lg-mobile--letter-spacing: -0.5px;
+    --text-display-lg-mobile--font-weight: 600;
+
+    --text-display-md: 36px;
+    --text-display-md--line-height: 42px;
+    --text-display-md--letter-spacing: -0.5px;
+    --text-display-md--font-weight: 600;
+
+    --text-display-md-mobile: 28px;
+    --text-display-md-mobile--line-height: 34px;
+    --text-display-md-mobile--letter-spacing: -0.25px;
+    --text-display-md-mobile--font-weight: 600;
+
+    --text-headline-lg: 28px;
+    --text-headline-lg--line-height: 34px;
+    --text-headline-lg--letter-spacing: -0.25px;
+    --text-headline-lg--font-weight: 600;
+
+    --text-headline-md: 22px;
+    --text-headline-md--line-height: 28px;
+    --text-headline-md--letter-spacing: 0px;
+    --text-headline-md--font-weight: 600;
+
+    --text-title-lg: 18px;
+    --text-title-lg--line-height: 24px;
+    --text-title-lg--letter-spacing: 0px;
+    --text-title-lg--font-weight: 600;
+
+    --text-title-md: 16px;
+    --text-title-md--line-height: 22px;
+    --text-title-md--letter-spacing: 0px;
+    --text-title-md--font-weight: 600;
+
+    --text-body-lg: 16px;
+    --text-body-lg--line-height: 24px;
+    --text-body-lg--letter-spacing: 0px;
+    --text-body-lg--font-weight: 400;
+
+    --text-body-md: 14px;
+    --text-body-md--line-height: 20px;
+    --text-body-md--letter-spacing: 0px;
+    --text-body-md--font-weight: 400;
+
+    --text-body-sm: 13px;
+    --text-body-sm--line-height: 18px;
+    --text-body-sm--letter-spacing: 0px;
+    --text-body-sm--font-weight: 400;
+
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--letter-spacing: 0.1px;
+    --text-label-lg--font-weight: 600;
+
+    --text-label-md: 12px;
+    --text-label-md--line-height: 16px;
+    --text-label-md--letter-spacing: 0.25px;
+    --text-label-md--font-weight: 600;
+
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 16px;
+    --text-label-sm--letter-spacing: 0.5px;
+    --text-label-sm--font-weight: 700;
+
+    --text-mono-md: 13px;
+    --text-mono-md--line-height: 18px;
+    --text-mono-md--letter-spacing: 0px;
+    --text-mono-md--font-weight: 400;
+
+    /* Motion */
+    --ease-state-change: ease-out;
+    --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@utility duration-state-change {
+    transition-duration: 120ms;
+}
+
+@utility duration-surface-enter {
+    transition-duration: 220ms;
 }
 
 @layer base {
@@ -28,108 +170,23 @@
     }
 
     body {
-        background-color: var(--color-paper);
-        color: var(--color-ink);
-        font-family: var(--font-sans);
+        background-color: var(--color-surface);
+        color: var(--color-on-surface);
+        font-family: var(--font-body);
     }
 
-    h1, h2, h3 {
-        font-family: var(--font-serif);
-        letter-spacing: -0.01em;
-    }
-}
-
-@utility card {
-    @apply rounded-md border border-line bg-cream;
-}
-
-@utility btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition;
-}
-
-@utility badge {
-    @apply inline-flex items-center rounded-sm border border-line bg-sand px-2 py-0.5 text-[11px] font-semibold text-muted;
-}
-
-@layer components {
-    .eyebrow {
-        @apply text-xs font-semibold uppercase tracking-[0.14em] text-coral;
-    }
-
-    .card-link {
-        @apply card transition hover:border-ink;
-    }
-
-    .btn-primary {
-        @apply btn bg-coral text-white hover:bg-coral-dark;
-    }
-
-    .btn-dark {
-        @apply btn bg-ink text-paper hover:bg-black;
-    }
-
-    .btn-outline {
-        @apply btn border border-ink text-ink hover:bg-ink hover:text-paper;
-    }
-
-    .btn-danger {
-        @apply btn border border-danger text-danger hover:bg-danger hover:text-white;
-    }
-
-    .btn-sm {
-        @apply px-3 py-1.5 text-xs;
-    }
-
-    .field {
-        @apply w-full rounded-md border border-line bg-cream px-3.5 py-2.5 text-sm text-ink placeholder-muted/70 focus:border-ink focus:outline-none;
-    }
-
-    .label {
-        @apply mb-1.5 block text-xs font-semibold text-ink;
-    }
-
-    .field-error {
-        @apply mt-1.5 text-xs font-medium text-danger;
-    }
-
-    .badge-free {
-        @apply badge border-forest/30 bg-forest-soft text-forest;
-    }
-
-    .badge-accent {
-        @apply badge border-coral/30 bg-coral-soft text-coral-dark;
-    }
-
-    .alert-success {
-        @apply rounded-md border border-forest/30 bg-forest-soft px-4 py-3 text-sm text-forest;
-    }
-
-    .alert-error {
-        @apply rounded-md border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger;
-    }
-
-    .progress {
-        @apply h-1.5 w-full overflow-hidden rounded-full bg-sand;
-    }
-
-    .progress > div {
-        @apply h-full rounded-full bg-coral transition-all;
-    }
-
-    .table-wrap {
-        @apply overflow-hidden rounded-md border border-line bg-cream;
-    }
-
-    .table-head {
-        @apply border-b border-line bg-sand text-xs font-semibold uppercase tracking-wider text-muted;
-    }
-
-    .table-body {
-        @apply divide-y divide-line;
-    }
-
-    .page-title {
-        @apply font-serif text-3xl font-semibold text-ink sm:text-4xl;
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
     }
 }
-

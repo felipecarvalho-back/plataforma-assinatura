@@ -50,4 +50,15 @@ class Category extends Model
     {
         return $this->hasMany(Course::class);
     }
+
+    public function materialIcon(): string
+    {
+        return match ($this->icon) {
+            'dns', 'server' => 'dns',
+            'bolt', 'layout' => 'bolt',
+            'storage', 'sparkles' => 'storage',
+            'deployed_code', 'cloud' => 'deployed_code',
+            default => $this->icon !== null && $this->icon !== '' ? $this->icon : 'menu_book',
+        };
+    }
 }

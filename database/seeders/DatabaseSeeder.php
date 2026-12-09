@@ -117,7 +117,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Back-end & Arquitetura',
             'slug' => 'backend-arquitetura',
             'description' => 'APIs resilientes, bancos relacionais, filas, cache e padrões de projeto.',
-            'icon' => 'server',
+            'icon' => 'dns',
             'color' => 'indigo',
             'sort_order' => 1,
         ]);
@@ -126,7 +126,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Front-end Moderno',
             'slug' => 'frontend-moderno',
             'description' => 'Interfaces reativas, design systems, acessibilidade e performance web.',
-            'icon' => 'layout',
+            'icon' => 'bolt',
             'color' => 'violet',
             'sort_order' => 2,
         ]);
@@ -135,7 +135,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'DevOps, Cloud & Containers',
             'slug' => 'devops-cloud-containers',
             'description' => 'Docker, CI/CD, observabilidade, Linux e infraestrutura como código.',
-            'icon' => 'cloud',
+            'icon' => 'deployed_code',
             'color' => 'emerald',
             'sort_order' => 3,
         ]);
@@ -144,7 +144,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Dados & Inteligência Artificial',
             'slug' => 'dados-ia',
             'description' => 'Engenharia de dados, SQL analítico, RAG e automações com LLMs.',
-            'icon' => 'sparkles',
+            'icon' => 'storage',
             'color' => 'cyan',
             'sort_order' => 4,
         ]);
@@ -158,6 +158,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Aprenda a estruturar aplicações Laravel modernas prontas para crescer, separando regras de negócio, integrações externas e camada de apresentação com Livewire e Pest.',
                 'instructor_name' => $admin->name,
                 'level' => CourseLevel::Intermediate,
+                'thumbnail_url' => '/images/course_laravel.jpg',
                 'estimated_hours' => 14,
                 'is_featured' => true,
                 'modules' => [
@@ -231,6 +232,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Domine componentes reativos no servidor com Livewire 4, URL query binding, paginação instantânea e design systems em Tailwind CSS v4 com CSS-first configuration.',
                 'instructor_name' => 'Camila Front',
                 'level' => CourseLevel::Beginner,
+                'thumbnail_url' => '/images/course_livewire.jpg',
                 'estimated_hours' => 10,
                 'is_featured' => true,
                 'modules' => [
@@ -304,6 +306,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Aprenda a criar imagens enxutas multi-stage, orquestrar bancos de dados e Redis com Docker Compose e automatizar pipelines de deploy.',
                 'instructor_name' => 'Rafael Infra',
                 'level' => CourseLevel::Intermediate,
+                'thumbnail_url' => '/images/course_devops.jpg',
                 'estimated_hours' => 12,
                 'is_featured' => true,
                 'modules' => [
@@ -377,6 +380,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Combine o poder de consultas analíticas com Window Functions e CTEs junto a padrões modernos de integração com IA, embeddings e avaliação de respostas.',
                 'instructor_name' => 'Beatriz Data',
                 'level' => CourseLevel::Advanced,
+                'thumbnail_url' => '/images/course_postgres.jpg',
                 'estimated_hours' => 16,
                 'is_featured' => false,
                 'modules' => [
@@ -458,6 +462,7 @@ class DatabaseSeeder extends Seeder
                 'description' => $courseData['description'],
                 'instructor_name' => $courseData['instructor_name'],
                 'level' => $courseData['level'],
+                'thumbnail_url' => $courseData['thumbnail_url'],
                 'estimated_hours' => $courseData['estimated_hours'],
                 'is_published' => true,
                 'is_featured' => $courseData['is_featured'],
