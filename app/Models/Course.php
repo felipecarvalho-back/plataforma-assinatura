@@ -91,6 +91,14 @@ class Course extends Model
     }
 
     /**
+     * @return HasMany<Certificate, $this>
+     */
+    public function certificates(): HasMany
+    {
+        return $this->hasMany(Certificate::class);
+    }
+
+    /**
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
@@ -130,7 +138,11 @@ class Course extends Model
     public function coverImageUrl(): string
     {
         if ($this->thumbnail_url !== null && $this->thumbnail_url !== '') {
-            return $this->thumbnail_url;
+            if (str_starts_with($this->thumbnail_url, 'http://') || str_starts_with($this->thumbnail_url, 'https://') || str_starts_with($this->thumbnail_url, '/')) {
+                return $this->thumbnail_url;
+            }
+
+            return asset('storage/'.$this->thumbnail_url);
         }
 
         $categorySlug = $this->relationLoaded('category') ? $this->category->slug : '';
