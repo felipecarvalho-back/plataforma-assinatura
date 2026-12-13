@@ -35,7 +35,12 @@
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-md text-on-surface">Senha</span>
+                <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md text-on-surface">Senha</span>
+                    <a href="{{ route('password.request') }}" class="font-label text-label-md text-primary hover:underline">
+                        Esqueceu a senha?
+                    </a>
+                </div>
                 <input id="password"
                        type="password"
                        wire:model="password"

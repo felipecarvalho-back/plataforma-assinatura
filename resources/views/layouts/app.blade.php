@@ -38,6 +38,10 @@
                                class="font-label text-label-lg py-1 transition-colors duration-state-change {{ request()->routeIs('student.subscription') ? 'text-primary border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary' }}">
                                 Minha Assinatura
                             </a>
+                            <a href="{{ route('student.profile') }}"
+                               class="font-label text-label-lg py-1 transition-colors duration-state-change {{ request()->routeIs('student.profile') ? 'text-primary border-b-2 border-primary' : 'text-on-surface-variant hover:text-primary' }}">
+                                Perfil
+                            </a>
                         @endauth
                     </nav>
                 </div>

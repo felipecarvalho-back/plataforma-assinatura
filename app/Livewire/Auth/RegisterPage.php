@@ -5,6 +5,7 @@ namespace App\Livewire\Auth;
 use App\Enums\UserRole;
 use App\Models\Plan;
 use App\Models\User;
+use App\Notifications\WelcomeStudentNotification;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -45,6 +46,7 @@ class RegisterPage extends Component
         ]);
 
         event(new Registered($user));
+        $user->notify(new WelcomeStudentNotification);
 
         Auth::login($user);
         session()->regenerate();
