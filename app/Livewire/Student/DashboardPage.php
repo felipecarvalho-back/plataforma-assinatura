@@ -48,6 +48,11 @@ class DashboardPage extends Component
             $courseProgress[$course->id] = $course->completionPercentageFor($user);
         }
 
+        $certificates = $user->certificates()
+            ->with('course')
+            ->orderByDesc('issued_at')
+            ->get();
+
         return view('livewire.student.dashboard-page', [
             'user' => $user,
             'activeSubscription' => $activeSubscription,
@@ -55,6 +60,7 @@ class DashboardPage extends Component
             'recentProgress' => $recentProgress,
             'courses' => $courses,
             'courseProgress' => $courseProgress,
+            'certificates' => $certificates,
         ]);
     }
 }

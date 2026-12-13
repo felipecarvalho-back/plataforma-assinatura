@@ -60,6 +60,23 @@
                     </a>
                 @endif
 
+                @auth
+                    @if ($certificate)
+                        <a href="{{ route('certificates.verify', $certificate->code) }}"
+                           class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-success text-on-success rounded-none border border-success font-label text-label-lg">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+                            <span>Ver certificado</span>
+                        </a>
+                    @elseif ($progressPercent === 100)
+                        <button type="button"
+                                wire:click="issueCertificate"
+                                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-success text-on-success rounded-none border border-success font-label text-label-lg cursor-pointer">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+                            <span>Emitir certificado</span>
+                        </button>
+                    @endif
+                @endauth
+
                 @if (! $hasActiveSubscription)
                     <a href="{{ route('plans.index') }}"
                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-surface-container-lowest text-on-surface rounded-none border border-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">

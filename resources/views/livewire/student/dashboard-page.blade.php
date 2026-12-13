@@ -8,6 +8,15 @@
             </h1>
         </div>
 
+        @if (! $user->hasVerifiedEmail())
+            <div class="bg-warning-container text-on-warning-container border border-warning p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm">Seu endereço de e-mail ainda não foi confirmado.</span>
+                <a href="{{ route('verification.notice') }}" class="font-label text-label-md underline">
+                    Verificar e-mail agora →
+                </a>
+            </div>
+        @endif
+
         {{-- 3 KPI Cards --}}
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             <article class="bg-surface-container-lowest border border-border-subtle rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
@@ -148,6 +157,29 @@
                             </a>
                         @endif
                     @endforeach
+                </div>
+            @endif
+
+            @if ($certificates->isNotEmpty())
+                <div class="pt-gutter-md flex flex-col gap-gutter-sm">
+                    <h2 class="font-headline text-headline-md text-on-surface">Meus certificados</h2>
+                    <div class="bg-surface-container-lowest border border-border-subtle rounded-sm divide-y divide-border-subtle">
+                        @foreach ($certificates as $cert)
+                            <a wire:key="dash-cert-{{ $cert->id }}"
+                               href="{{ route('certificates.verify', $cert->code) }}"
+                               class="p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+                                <div class="flex flex-col gap-gutter-xs min-w-0">
+                                    <span class="font-label text-label-lg text-on-surface truncate">
+                                        {{ $cert->course?->title }}
+                                    </span>
+                                    <span class="font-mono text-label-sm text-primary">
+                                        {{ $cert->code }} · {{ $cert->issued_at->format('d/m/Y') }}
+                                    </span>
+                                </div>
+                                <span class="material-symbols-outlined text-success text-title-lg shrink-0" aria-hidden="true">workspace_premium</span>
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
             @endif
         </div>
