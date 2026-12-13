@@ -121,11 +121,20 @@
                         </div>
 
                         <label class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-md text-on-surface">URL do vídeo</span>
+                            <span class="font-label text-label-md text-on-surface">URL do vídeo (YouTube, Vimeo ou MP4)</span>
                             <input type="text"
                                    wire:model="lessonVideoUrl"
-                                   placeholder="https://..."
+                                   placeholder="https://www.youtube.com/watch?v=... ou .mp4"
                                    class="w-full px-gutter-md py-2.5 bg-surface-container-lowest text-on-surface border border-border-subtle rounded-none font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                        </label>
+
+                        <label class="flex flex-col gap-gutter-xs">
+                            <span class="font-label text-label-md text-on-surface">Material complementar (PDF, ZIP, MD ou TXT até 10MB)</span>
+                            <input type="file"
+                                   wire:model="lessonAttachment"
+                                   accept=".pdf,.zip,.txt,.md"
+                                   class="w-full px-gutter-sm py-2 bg-surface-container-low text-on-surface border border-border-subtle rounded-none font-body text-body-sm">
+                            @error('lessonAttachment') <span class="font-body text-body-sm text-error">{{ $message }}</span> @enderror
                         </label>
 
                         <label class="flex flex-col gap-gutter-xs">
@@ -183,6 +192,20 @@
 
                         <div class="flex items-center gap-gutter-md shrink-0">
                             <span class="font-mono text-label-sm text-on-surface-variant">{{ $module->lessons->count() }} aulas</span>
+                            <div class="flex items-center gap-gutter-xs">
+                                <button type="button"
+                                        wire:click="moveModule({{ $module->id }}, 'up')"
+                                        title="Mover módulo para cima"
+                                        class="px-1.5 py-0.5 bg-surface-container-lowest border border-border-subtle font-mono text-label-sm hover:border-on-surface cursor-pointer">
+                                    ↑
+                                </button>
+                                <button type="button"
+                                        wire:click="moveModule({{ $module->id }}, 'down')"
+                                        title="Mover módulo para baixo"
+                                        class="px-1.5 py-0.5 bg-surface-container-lowest border border-border-subtle font-mono text-label-sm hover:border-on-surface cursor-pointer">
+                                    ↓
+                                </button>
+                            </div>
                             <button type="button"
                                     wire:click="deleteModule({{ $module->id }})"
                                     wire:confirm="Remover módulo e todas as suas aulas?"
@@ -202,10 +225,25 @@
                                     </span>
                                     <span class="font-mono text-label-sm text-on-surface-variant">
                                         {{ $lesson->duration_minutes }} min · /{{ $lesson->slug }}
+                                        @if ($lesson->attachment_name)
+                                            · Anexo: {{ $lesson->attachment_name }}
+                                        @endif
                                     </span>
                                 </div>
 
-                                <div class="flex items-center gap-gutter-md shrink-0">
+                                <div class="flex items-center gap-gutter-sm shrink-0">
+                                    <button type="button"
+                                            wire:click="moveLesson({{ $lesson->id }}, 'up')"
+                                            title="Subir aula"
+                                            class="px-1.5 py-0.5 bg-surface-container-low border border-border-subtle font-mono text-label-sm hover:border-on-surface cursor-pointer">
+                                        ↑
+                                    </button>
+                                    <button type="button"
+                                            wire:click="moveLesson({{ $lesson->id }}, 'down')"
+                                            title="Descer aula"
+                                            class="px-1.5 py-0.5 bg-surface-container-low border border-border-subtle font-mono text-label-sm hover:border-on-surface cursor-pointer">
+                                        ↓
+                                    </button>
                                     @if ($lesson->is_free_preview)
                                         <span class="inline-flex items-center px-gutter-sm py-0.5 bg-success-container text-on-success-container border border-success font-mono text-label-sm uppercase">
                                             Prévia grátis
@@ -214,6 +252,14 @@
                                         <span class="inline-flex items-center px-gutter-sm py-0.5 bg-surface-container text-on-surface-variant border border-border-subtle font-mono text-label-sm uppercase">
                                             Exclusiva
                                         </span>
+                                    @endif
+
+                                    @if ($lesson->attachment_path)
+                                        <button type="button"
+                                                wire:click="removeLessonAttachment({{ $lesson->id }})"
+                                                class="font-label text-label-md text-on-surface-variant hover:text-error cursor-pointer">
+                                            Remover anexo
+                                        </button>
                                     @endif
 
                                     <button type="button"

@@ -11,11 +11,15 @@ use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 #[Layout('layouts.admin')]
 #[Title('Admin — Cursos')]
 class CourseManager extends Component
 {
+    use WithFileUploads;
+
     public ?int $editingId = null;
 
     public ?int $category_id = null;
@@ -31,6 +35,11 @@ class CourseManager extends Component
     public string $instructor_name = '';
 
     public string $level = 'beginner';
+
+    public string $thumbnail_url = '';
+
+    /** @var TemporaryUploadedFile|null */
+    public mixed $thumbnailUpload = null;
 
     public int $estimated_hours = 8;
 
@@ -62,6 +71,8 @@ class CourseManager extends Component
         $this->description = $course->description;
         $this->instructor_name = $course->instructor_name;
         $this->level = $course->level->value;
+        $this->thumbnail_url = $course->thumbnail_url ?? '';
+        $this->thumbnailUpload = null;
         $this->estimated_hours = $course->estimated_hours;
         $this->is_published = $course->is_published;
         $this->is_featured = $course->is_featured;
@@ -69,7 +80,17 @@ class CourseManager extends Component
 
     public function cancelEdit(): void
     {
-        $this->reset(['editingId', 'title', 'slug', 'summary', 'description', 'instructor_name', 'is_featured']);
+        $this->reset([
+            'editingId',
+            'title',
+            'slug',
+            'summary',
+            'description',
+            'instructor_name',
+            'thumbnail_url',
+            'thumbnailUpload',
+            'is_featured',
+        ]);
         $this->level = CourseLevel::Beginner->value;
         $this->estimated_hours = 8;
         $this->is_published = true;
@@ -93,10 +114,22 @@ class CourseManager extends Component
             'description' => ['required', 'string'],
             'instructor_name' => ['required', 'string', 'max:120'],
             'level' => ['required', Rule::enum(CourseLevel::class)],
+            'thumbnail_url' => ['nullable', 'string', 'max:255'],
+            'thumbnailUpload' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'estimated_hours' => ['required', 'integer', 'min:1', 'max:500'],
             'is_published' => ['boolean'],
             'is_featured' => ['boolean'],
         ]);
+
+        $thumbnailPath = $validated['thumbnail_url'] ?: null;
+
+        if ($this->thumbnailUpload instanceof TemporaryUploadedFile) {
+            $stored = $this->thumbnailUpload->store('courses/thumbnails', 'public');
+
+            if (is_string($stored)) {
+                $thumbnailPath = $stored;
+            }
+        }
 
         $attributes = [
             'category_id' => $validated['category_id'],
@@ -106,6 +139,7 @@ class CourseManager extends Component
             'description' => $validated['description'],
             'instructor_name' => $validated['instructor_name'],
             'level' => $validated['level'],
+            'thumbnail_url' => $thumbnailPath,
             'estimated_hours' => $validated['estimated_hours'],
             'is_published' => $validated['is_published'],
             'is_featured' => $validated['is_featured'],

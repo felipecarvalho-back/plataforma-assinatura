@@ -27,6 +27,8 @@
                             ['route' => 'admin.plans', 'match' => 'admin.plans', 'icon' => 'receipt_long', 'label' => 'Planos'],
                             ['route' => 'admin.categories', 'match' => 'admin.categories', 'icon' => 'category', 'label' => 'Trilhas / Categorias'],
                             ['route' => 'admin.courses', 'match' => 'admin.courses*', 'icon' => 'menu_book', 'label' => 'Cursos e Conteúdo'],
+                            ['route' => 'admin.students', 'match' => 'admin.students', 'icon' => 'group', 'label' => 'Alunos'],
+                            ['route' => 'admin.subscriptions', 'match' => 'admin.subscriptions', 'icon' => 'credit_card', 'label' => 'Assinaturas'],
                         ];
                     @endphp
 
@@ -61,7 +63,7 @@
             </div>
         </aside>
 
-        <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl">
+        <main class="flex-1 min-w-0 w-full p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
             {{ $slot }}
         </main>
     </div>

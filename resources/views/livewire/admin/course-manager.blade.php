@@ -101,6 +101,24 @@
                     @error('description') <span class="font-body text-body-sm text-error">{{ $message }}</span> @enderror
                 </label>
 
+                <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface">Upload de capa (JPG/PNG/WebP até 2MB)</span>
+                    <input type="file"
+                           wire:model="thumbnailUpload"
+                           accept="image/jpeg,image/png,image/webp"
+                           class="w-full px-gutter-sm py-2 bg-surface-container-low text-on-surface border border-border-subtle rounded-none font-body text-body-sm">
+                    @error('thumbnailUpload') <span class="font-body text-body-sm text-error">{{ $message }}</span> @enderror
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface">Ou URL da capa</span>
+                    <input type="text"
+                           wire:model="thumbnail_url"
+                           placeholder="/images/course_laravel.jpg"
+                           class="w-full px-gutter-md py-2 bg-surface-container-lowest text-on-surface border border-border-subtle rounded-none font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    @error('thumbnail_url') <span class="font-body text-body-sm text-error">{{ $message }}</span> @enderror
+                </label>
+
                 <div class="flex items-center gap-gutter-lg">
                     <label class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
                         <input type="checkbox" wire:model="is_published" class="border-border-subtle text-primary focus:ring-primary">

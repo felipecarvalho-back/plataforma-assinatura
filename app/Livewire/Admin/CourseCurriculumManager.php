@@ -6,14 +6,19 @@ use App\Models\Course;
 use App\Models\CourseModule;
 use App\Models\Lesson;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 #[Layout('layouts.admin')]
 class CourseCurriculumManager extends Component
 {
+    use WithFileUploads;
+
     public Course $course;
 
     // Module form
@@ -37,6 +42,9 @@ class CourseCurriculumManager extends Component
     public string $lessonContent = '';
 
     public string $lessonVideoUrl = '';
+
+    /** @var TemporaryUploadedFile|null */
+    public mixed $lessonAttachment = null;
 
     public int $lessonDurationMinutes = 15;
 
@@ -81,6 +89,34 @@ class CourseCurriculumManager extends Component
         session()->flash('success', 'Módulo adicionado ao curso.');
     }
 
+    public function moveModule(int $moduleId, string $direction): void
+    {
+        $modules = $this->course->modules()->get()->values();
+        $index = $modules->search(fn (CourseModule $item): bool => $item->id === $moduleId);
+
+        if (! is_int($index)) {
+            return;
+        }
+
+        $swapIndex = $direction === 'up' ? $index - 1 : $index + 1;
+        $current = $modules->get($index);
+        $target = $modules->get($swapIndex);
+
+        if ($current === null || $target === null) {
+            return;
+        }
+
+        $currentOrder = $current->sort_order;
+        $targetOrder = $target->sort_order === $currentOrder
+            ? ($direction === 'up' ? max(1, $currentOrder - 1) : $currentOrder + 1)
+            : $target->sort_order;
+
+        $current->update(['sort_order' => $targetOrder]);
+        $target->update(['sort_order' => $currentOrder]);
+
+        $this->course->load(['modules.lessons']);
+    }
+
     public function deleteModule(int $moduleId): void
     {
         $module = CourseModule::query()
@@ -107,6 +143,7 @@ class CourseCurriculumManager extends Component
         $this->lessonSummary = $lesson->summary ?? '';
         $this->lessonContent = $lesson->content ?? '';
         $this->lessonVideoUrl = $lesson->video_url ?? '';
+        $this->lessonAttachment = null;
         $this->lessonDurationMinutes = $lesson->duration_minutes;
         $this->lessonIsFreePreview = $lesson->is_free_preview;
         $this->lessonSortOrder = $lesson->sort_order;
@@ -121,6 +158,7 @@ class CourseCurriculumManager extends Component
             'lessonSummary',
             'lessonContent',
             'lessonVideoUrl',
+            'lessonAttachment',
             'lessonIsFreePreview',
         ]);
         $this->lessonDurationMinutes = 15;
@@ -151,6 +189,7 @@ class CourseCurriculumManager extends Component
             'lessonSummary' => ['nullable', 'string', 'max:1000'],
             'lessonContent' => ['nullable', 'string'],
             'lessonVideoUrl' => ['nullable', 'string', 'max:255'],
+            'lessonAttachment' => ['nullable', 'file', 'mimes:pdf,zip,txt,md', 'max:10240'],
             'lessonDurationMinutes' => ['required', 'integer', 'min:1', 'max:600'],
             'lessonIsFreePreview' => ['boolean'],
             'lessonSortOrder' => ['required', 'integer', 'min:1', 'max:999'],
@@ -168,10 +207,24 @@ class CourseCurriculumManager extends Component
             'sort_order' => $validated['lessonSortOrder'],
         ];
 
+        if ($this->lessonAttachment instanceof TemporaryUploadedFile) {
+            $storedPath = $this->lessonAttachment->store('lessons/attachments', 'local');
+
+            if (is_string($storedPath)) {
+                $attributes['attachment_path'] = $storedPath;
+                $attributes['attachment_name'] = $this->lessonAttachment->getClientOriginalName();
+            }
+        }
+
         if ($this->editingLessonId !== null) {
             $lesson = Lesson::query()
                 ->whereHas('module', fn ($q) => $q->where('course_id', $this->course->id))
                 ->findOrFail($this->editingLessonId);
+
+            if (isset($attributes['attachment_path']) && $lesson->attachment_path !== null) {
+                Storage::disk('local')->delete($lesson->attachment_path);
+            }
+
             $lesson->update($attributes);
             session()->flash('success', 'Aula atualizada com sucesso.');
         } else {
@@ -183,11 +236,70 @@ class CourseCurriculumManager extends Component
         $this->course->load(['modules.lessons']);
     }
 
+    public function moveLesson(int $lessonId, string $direction): void
+    {
+        $lesson = Lesson::query()
+            ->whereHas('module', fn ($q) => $q->where('course_id', $this->course->id))
+            ->findOrFail($lessonId);
+
+        $siblings = Lesson::query()
+            ->where('course_module_id', $lesson->course_module_id)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->values();
+
+        $index = $siblings->search(fn (Lesson $item): bool => $item->id === $lesson->id);
+
+        if (! is_int($index)) {
+            return;
+        }
+
+        $swapIndex = $direction === 'up' ? $index - 1 : $index + 1;
+        $target = $siblings->get($swapIndex);
+
+        if ($target === null) {
+            return;
+        }
+
+        $currentOrder = $lesson->sort_order;
+        $targetOrder = $target->sort_order === $currentOrder
+            ? ($direction === 'up' ? max(1, $currentOrder - 1) : $currentOrder + 1)
+            : $target->sort_order;
+
+        $lesson->update(['sort_order' => $targetOrder]);
+        $target->update(['sort_order' => $currentOrder]);
+
+        $this->course->load(['modules.lessons']);
+    }
+
+    public function removeLessonAttachment(int $lessonId): void
+    {
+        $lesson = Lesson::query()
+            ->whereHas('module', fn ($q) => $q->where('course_id', $this->course->id))
+            ->findOrFail($lessonId);
+
+        if ($lesson->attachment_path !== null) {
+            Storage::disk('local')->delete($lesson->attachment_path);
+            $lesson->update([
+                'attachment_path' => null,
+                'attachment_name' => null,
+            ]);
+        }
+
+        $this->course->load(['modules.lessons']);
+        session()->flash('success', 'Material complementar removido.');
+    }
+
     public function deleteLesson(int $lessonId): void
     {
         $lesson = Lesson::query()
             ->whereHas('module', fn ($q) => $q->where('course_id', $this->course->id))
             ->findOrFail($lessonId);
+
+        if ($lesson->attachment_path !== null) {
+            Storage::disk('local')->delete($lesson->attachment_path);
+        }
 
         $lesson->delete();
         $this->course->load(['modules.lessons']);
