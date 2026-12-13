@@ -10,6 +10,7 @@ use App\Models\Category;
 use App\Models\Course;
 use App\Models\CourseModule;
 use App\Models\Lesson;
+use App\Models\LessonComment;
 use App\Models\LessonProgress;
 use App\Models\Plan;
 use App\Models\Subscription;
@@ -504,6 +505,22 @@ class DatabaseSeeder extends Seeder
                 'last_watched_at' => now()->subDays(2),
             ]);
         }
+
+        $firstSeededLesson = $seededLessons[0];
+
+        $question = LessonComment::create([
+            'lesson_id' => $firstSeededLesson->id,
+            'user_id' => $subscriber->id,
+            'parent_id' => null,
+            'body' => 'Excelente introdução! Quando formos plugar um gateway real, basta trocar o binding no AppServiceProvider?',
+        ]);
+
+        LessonComment::create([
+            'lesson_id' => $firstSeededLesson->id,
+            'user_id' => $admin->id,
+            'parent_id' => $question->id,
+            'body' => 'Exatamente, Marina! O SubscriptionService depende apenas do contrato SubscriptionGateway.',
+        ]);
 
         // Mantém referência para evitar aviso de variável não utilizada
         unset($starterPlan);
